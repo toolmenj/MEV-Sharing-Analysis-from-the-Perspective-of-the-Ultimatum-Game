@@ -1,0 +1,38 @@
+{
+  "source": "https://flashbots-data.s3.us-east-2.amazonaws.com/gasfee_refund_bundles.csv",
+  "rows": 132200,
+  "block_lo": 20258053,
+  "block_hi": 21017371,
+  "blocks": 4830,
+  "refund_share_of_payment": {
+    "n": 132200,
+    "mean": 0.15517678598902246,
+    "p5": 0.0006435547603646561,
+    "p25": 0.007276583977045628,
+    "p50": 0.032182029670520654,
+    "p75": 0.17959775948814571,
+    "p95": 0.8257728263787187
+  },
+  "aggregate_refund_over_payment": 0.13940542896007582,
+  "total_payment_eth": 411.23857150057495,
+  "total_refund_eth": 57.328889464966466,
+  "share_refund_above_50pct": 0.10417549167927383,
+  "share_refund_below_10pct": 0.6602647503782149,
+  "refund_share_median_by_payment_quartile": {
+    "最小 25%": 0.02270358237291311,
+    "第 2 個 25%": 0.029305873547213118,
+    "第 3 個 25%": 0.040320797136453104,
+    "最大 25%": 0.04398787755938662
+  },
+  "formula_check_blocks_with_constant_ratio": 0.25689404934687954,
+  "nonpositive_contribution_rows": 4497,
+  "bundles_per_block": {
+    "n": 4830,
+    "mean": 27.370600414078677,
+    "p5": 10.0,
+    "p25": 19.0,
+    "p50": 25.0,
+    "p75": 33.0,
+    "p95": 54.0
+  }
+}

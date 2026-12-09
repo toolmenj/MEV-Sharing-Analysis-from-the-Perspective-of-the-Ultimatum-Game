@@ -1,0 +1,297 @@
+{
+  "source": "https://flashbots-data.s3.us-east-2.amazonaws.com/protect/mevshare/",
+  "daily_files": 1257,
+  "date_lo": "2023-04-19 18:59:35",
+  "date_hi": "2026-03-31 10:17:35",
+  "refunds": 83352,
+  "user_txs": 83287,
+  "total_refund_eth": 4653.687206592417,
+  "refund_eth_per_refund": {
+    "n": 83352,
+    "mean": 0.055831740169311084,
+    "p5": 5.933203008929351e-06,
+    "p25": 5.176769766450825e-05,
+    "p50": 0.0002585630624011,
+    "p75": 0.0012223953005154249,
+    "p95": 0.01540854385507652
+  },
+  "searchers": 1306,
+  "searcher_hhi_overall": 0.029766640939288228,
+  "searcher_top1_share": 0.0897039063249832,
+  "searcher_top3_share": 0.231092235339284,
+  "builder_share_top5": {
+    "Titan (titanbuilder.xyz)": 0.4661915730876284,
+    "beaverbuild.org": 0.21556771283232556,
+    "BuilderNet (Flashbots)": 0.09768211920529801,
+    "BuilderNet (Beaver)": 0.07663883290143007,
+    "BuilderNet (Nethermind)": 0.06414963048277186
+  },
+  "monthly": [
+    {
+      "month": "2023-07",
+      "refunds": 166,
+      "refund_eth": 9.085680097078914,
+      "median_refund_eth": 0.00534222275715145,
+      "searchers": 28,
+      "searcher_hhi": 0.16780374510088547
+    },
+    {
+      "month": "2023-08",
+      "refunds": 364,
+      "refund_eth": 18.499202286779663,
+      "median_refund_eth": 0.00889489938776975,
+      "searchers": 29,
+      "searcher_hhi": 0.1255132230406956
+    },
+    {
+      "month": "2023-09",
+      "refunds": 517,
+      "refund_eth": 26.124554711910065,
+      "median_refund_eth": 0.0046698080463671,
+      "searchers": 37,
+      "searcher_hhi": 0.1157286682205403
+    },
+    {
+      "month": "2023-10",
+      "refunds": 1164,
+      "refund_eth": 26.378951251887866,
+      "median_refund_eth": 0.0029334133243042,
+      "searchers": 36,
+      "searcher_hhi": 0.09759125423648754
+    },
+    {
+      "month": "2023-11",
+      "refunds": 1487,
+      "refund_eth": 29.057266219307145,
+      "median_refund_eth": 0.0046698499278493,
+      "searchers": 53,
+      "searcher_hhi": 0.10323815140317184
+    },
+    {
+      "month": "2023-12",
+      "refunds": 1109,
+      "refund_eth": 36.36615219325426,
+      "median_refund_eth": 0.0041299899268662,
+      "searchers": 80,
+      "searcher_hhi": 0.045601972873798365
+    },
+    {
+      "month": "2024-01",
+      "refunds": 799,
+      "refund_eth": 19.406308818190563,
+      "median_refund_eth": 0.0016581106543341,
+      "searchers": 83,
+      "searcher_hhi": 0.06669319127006382
+    },
+    {
+      "month": "2024-02",
+      "refunds": 486,
+      "refund_eth": 14.418613871360954,
+      "median_refund_eth": 0.0030319892706740003,
+      "searchers": 47,
+      "searcher_hhi": 0.06204169418618435
+    },
+    {
+      "month": "2024-03",
+      "refunds": 722,
+      "refund_eth": 48.341181889132116,
+      "median_refund_eth": 0.0042647948122506996,
+      "searchers": 45,
+      "searcher_hhi": 0.056583359550648034
+    },
+    {
+      "month": "2024-04",
+      "refunds": 702,
+      "refund_eth": 20.268972600051704,
+      "median_refund_eth": 0.0014218433078584999,
+      "searchers": 48,
+      "searcher_hhi": 0.07110331896656683
+    },
+    {
+      "month": "2024-05",
+      "refunds": 495,
+      "refund_eth": 3.6859157658011252,
+      "median_refund_eth": 0.001601940167834,
+      "searchers": 53,
+      "searcher_hhi": 0.13876543209876546
+    },
+    {
+      "month": "2024-06",
+      "refunds": 385,
+      "refund_eth": 3.273566806497804,
+      "median_refund_eth": 0.0011049449338784,
+      "searchers": 39,
+      "searcher_hhi": 0.21770281666385574
+    },
+    {
+      "month": "2024-07",
+      "refunds": 1282,
+      "refund_eth": 5.702416080208798,
+      "median_refund_eth": 0.00056363954447985,
+      "searchers": 61,
+      "searcher_hhi": 0.1190648874004882
+    },
+    {
+      "month": "2024-08",
+      "refunds": 2014,
+      "refund_eth": 9.333153962235285,
+      "median_refund_eth": 0.00043833315900354997,
+      "searchers": 77,
+      "searcher_hhi": 0.1400869188767012
+    },
+    {
+      "month": "2024-09",
+      "refunds": 2956,
+      "refund_eth": 18.234077039719168,
+      "median_refund_eth": 0.0010748831690698501,
+      "searchers": 68,
+      "searcher_hhi": 0.26578633672757507
+    },
+    {
+      "month": "2024-10",
+      "refunds": 2031,
+      "refund_eth": 8.673775891045752,
+      "median_refund_eth": 0.0012996799630827,
+      "searchers": 59,
+      "searcher_hhi": 0.1949897223270717
+    },
+    {
+      "month": "2024-11",
+      "refunds": 1144,
+      "refund_eth": 6.951246216198937,
+      "median_refund_eth": 0.0013879767962565,
+      "searchers": 60,
+      "searcher_hhi": 0.136756381730158
+    },
+    {
+      "month": "2024-12",
+      "refunds": 624,
+      "refund_eth": 3.14486807420223,
+      "median_refund_eth": 0.00132347301502905,
+      "searchers": 83,
+      "searcher_hhi": 0.11477851742274821
+    },
+    {
+      "month": "2025-01",
+      "refunds": 1588,
+      "refund_eth": 7.085516059969007,
+      "median_refund_eth": 0.00077606691998465,
+      "searchers": 83,
+      "searcher_hhi": 0.040525921743047665
+    },
+    {
+      "month": "2025-02",
+      "refunds": 4832,
+      "refund_eth": 18.791963434880564,
+      "median_refund_eth": 0.0003238705384333,
+      "searchers": 131,
+      "searcher_hhi": 0.05951844559997368
+    },
+    {
+      "month": "2025-03",
+      "refunds": 4762,
+      "refund_eth": 11.18763986234164,
+      "median_refund_eth": 0.00020454196219555,
+      "searchers": 136,
+      "searcher_hhi": 0.052509092615291755
+    },
+    {
+      "month": "2025-04",
+      "refunds": 4121,
+      "refund_eth": 11.15543952186,
+      "median_refund_eth": 0.0002188580280886,
+      "searchers": 146,
+      "searcher_hhi": 0.07773484701231097
+    },
+    {
+      "month": "2025-05",
+      "refunds": 4464,
+      "refund_eth": 10.380506585991814,
+      "median_refund_eth": 0.00022976136433794998,
+      "searchers": 129,
+      "searcher_hhi": 0.10881697145463187
+    },
+    {
+      "month": "2025-06",
+      "refunds": 3965,
+      "refund_eth": 23.638801083930435,
+      "median_refund_eth": 0.0002100918816432,
+      "searchers": 132,
+      "searcher_hhi": 0.10620629117641912
+    },
+    {
+      "month": "2025-07",
+      "refunds": 4685,
+      "refund_eth": 22.412906127557342,
+      "median_refund_eth": 0.0002381472829505,
+      "searchers": 170,
+      "searcher_hhi": 0.0678072688215643
+    },
+    {
+      "month": "2025-08",
+      "refunds": 5767,
+      "refund_eth": 144.75446730009824,
+      "median_refund_eth": 0.0001392651086837,
+      "searchers": 283,
+      "searcher_hhi": 0.05596977643678542
+    },
+    {
+      "month": "2025-09",
+      "refunds": 5293,
+      "refund_eth": 52.76615866083735,
+      "median_refund_eth": 0.0001258382728739,
+      "searchers": 205,
+      "searcher_hhi": 0.05568687209871812
+    },
+    {
+      "month": "2025-10",
+      "refunds": 6091,
+      "refund_eth": 208.56075108287288,
+      "median_refund_eth": 9.4958624112781e-05,
+      "searchers": 320,
+      "searcher_hhi": 0.055525590223966234
+    },
+    {
+      "month": "2025-11",
+      "refunds": 4014,
+      "refund_eth": 1536.7174664881454,
+      "median_refund_eth": 7.3411750960174e-05,
+      "searchers": 325,
+      "searcher_hhi": 0.0628124186175491
+    },
+    {
+      "month": "2025-12",
+      "refunds": 3661,
+      "refund_eth": 109.25008007424103,
+      "median_refund_eth": 3.9905004052943e-05,
+      "searchers": 331,
+      "searcher_hhi": 0.07487226105413887
+    },
+    {
+      "month": "2026-01",
+      "refunds": 4586,
+      "refund_eth": 604.6134378819137,
+      "median_refund_eth": 5.94092757699285e-05,
+      "searchers": 411,
+      "searcher_hhi": 0.07816257180455352
+    },
+    {
+      "month": "2026-02",
+      "refunds": 3964,
+      "refund_eth": 1517.6155719124363,
+      "median_refund_eth": 6.567790191778499e-05,
+      "searchers": 486,
+      "searcher_hhi": 0.044410415230515615
+    },
+    {
+      "month": "2026-03",
+      "refunds": 3000,
+      "refund_eth": 54.74901336102746,
+      "median_refund_eth": 0.000139538880829,
+      "searchers": 230,
+      "searcher_hhi": 0.1565664444444445
+    }
+  ],
+  "spearman_monthly_searcher_hhi_vs_median_refund": 0.31016042780748665,
+  "months_used": 33
+}

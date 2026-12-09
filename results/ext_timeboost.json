@@ -1,0 +1,305 @@
+{
+  "bids_rows": 1768048,
+  "day_lo": "2025-04-17",
+  "day_hi": "2026-09-23",
+  "reserve_proxy_eth_by_day": {
+    "n": 520,
+    "mean": 0.0010052730913769356,
+    "p5": 0.001,
+    "p25": 0.001,
+    "p50": 0.001000129262981347,
+    "p75": 0.0010008281861830085,
+    "p95": 0.0010064585528995664
+  },
+  "rounds_with_bids": 705322,
+  "round_lo": 53516,
+  "round_hi": 808201,
+  "rounds_in_range": 754686,
+  "share_rounds_without_any_bid": 0.06540998507988749,
+  "bidders_per_round": {
+    "1": 103417,
+    "2": 252047,
+    "3": 248270,
+    "4": 93510,
+    "5": 7869,
+    "6": 209
+  },
+  "share_rounds_single_bidder": 0.1466238115357241,
+  "distinct_bidders": 67,
+  "total_revenue_eth_by_rule": 2833.74977380904,
+  "price_over_top_all": {
+    "n": 705322,
+    "mean": 0.5566169820580182,
+    "p5": 0.13241609303154214,
+    "p25": 0.2719336779737895,
+    "p50": 0.5690453464794665,
+    "p75": 0.8172774500496909,
+    "p95": 0.9944277357754447
+  },
+  "second_over_top_when_2plus": {
+    "n": 601905,
+    "mean": 0.5277724973625084,
+    "p5": 0.1285088506977042,
+    "p25": 0.23639221294832646,
+    "p50": 0.5343840585406264,
+    "p75": 0.7777772385718769,
+    "p95": 0.9593676758921766
+  },
+  "second_over_top_by_n": {
+    "2": {
+      "rounds": 252047,
+      "median_second_over_top": 0.6214871153623108,
+      "mean_second_over_top": 0.598743965366211,
+      "uniform_prediction_(n-1)/n": 0.5
+    },
+    "3": {
+      "rounds": 248270,
+      "median_second_over_top": 0.5085054041079329,
+      "mean_second_over_top": 0.5076503729157698,
+      "uniform_prediction_(n-1)/n": 0.6666666666666666
+    },
+    "4": {
+      "rounds": 93510,
+      "median_second_over_top": 0.2659979171380611,
+      "mean_second_over_top": 0.3895868434090231,
+      "uniform_prediction_(n-1)/n": 0.75
+    },
+    "5+": {
+      "rounds": 8078,
+      "median_second_over_top": 0.5329896422279108,
+      "mean_second_over_top": 0.5314014577057828,
+      "uniform_prediction_(n-1)/n": null
+    }
+  },
+  "by_period": {
+    "early": {
+      "months": "2025-04 ~ 2026-02",
+      "rounds": 432755,
+      "share_single_bidder": 0.13780545574285682,
+      "mean_bidders": 2.371482709616296,
+      "winner_top1_share": 0.5117676283347391,
+      "winner_hhi": 0.41518953304179856,
+      "price_over_top_median": 0.6573069102641863,
+      "price_over_top_aggregate": 0.5519406428866861,
+      "share_rounds_second_over_top_0.199_to_0.201": 0.0008227938003693192,
+      "third_over_top_median_when_3plus": 0.23031804873416353,
+      "third_at_reserve_share_when_3plus": 0.12634824610767212,
+      "second_over_top_by_n": {
+        "2": {
+          "rounds": 202527,
+          "median": 0.6523372436860136
+        },
+        "3": {
+          "rounds": 127183,
+          "median": 0.6638639169512673
+        },
+        "4": {
+          "rounds": 37222,
+          "median": 0.6415580314811701
+        },
+        "5+": {
+          "rounds": 6187,
+          "median": 0.6224417704246648
+        }
+      }
+    },
+    "late": {
+      "months": "2026-03 ~ 2026-09",
+      "rounds": 272567,
+      "share_single_bidder": 0.16062472713131085,
+      "mean_bidders": 2.7174566253434937,
+      "winner_top1_share": 0.6229514211184773,
+      "winner_hhi": 0.44654947536869033,
+      "price_over_top_median": 0.24495488352050954,
+      "price_over_top_aggregate": 0.23783770929997033,
+      "share_rounds_second_over_top_0.199_to_0.201": 0.12916437194583585,
+      "third_over_top_median_when_3plus": 0.15897277888641692,
+      "third_at_reserve_share_when_3plus": 0.266324902658619,
+      "second_over_top_by_n": {
+        "2": {
+          "rounds": 49520,
+          "median": 0.3077412805813617
+        },
+        "3": {
+          "rounds": 121087,
+          "median": 0.2124873496102377
+        },
+        "4": {
+          "rounds": 56288,
+          "median": 0.19971715408405655
+        },
+        "5+": {
+          "rounds": 1891,
+          "median": 0.2000025567856885
+        }
+      }
+    }
+  },
+  "winner_top1_share": 0.33067024706446135,
+  "winner_top2_share": 0.6196247954834813,
+  "winner_hhi": 0.2812338170211738,
+  "monthly": [
+    {
+      "month": "2025-04",
+      "rounds": 19149,
+      "single": 0.32889445924069144,
+      "mean_n": 2.2323358922136927,
+      "median_price_over_top": 0.6038744644479889,
+      "winner_hhi": 0.635337373043787,
+      "revenue_eth": 71.3538026610426
+    },
+    {
+      "month": "2025-05",
+      "rounds": 44609,
+      "single": 0.0012329350579479478,
+      "mean_n": 3.4846779797798653,
+      "median_price_over_top": 0.6565334794751589,
+      "winner_hhi": 0.48087239623239986,
+      "revenue_eth": 385.9495714770226
+    },
+    {
+      "month": "2025-06",
+      "rounds": 43117,
+      "single": 0.06452211424728066,
+      "mean_n": 2.76195004290651,
+      "median_price_over_top": 0.6731032138049288,
+      "winner_hhi": 0.438585637919124,
+      "revenue_eth": 354.8133676112718
+    },
+    {
+      "month": "2025-07",
+      "rounds": 44616,
+      "single": 0.08214541868388023,
+      "mean_n": 2.2564326698942083,
+      "median_price_over_top": 0.6889830418157781,
+      "winner_hhi": 0.447063638082124,
+      "revenue_eth": 280.19786807423895
+    },
+    {
+      "month": "2025-08",
+      "rounds": 43259,
+      "single": 0.16526040823874802,
+      "mean_n": 1.9797729952148686,
+      "median_price_over_top": 0.6969857723766155,
+      "winner_hhi": 0.4735694117966088,
+      "revenue_eth": 140.62331600962244
+    },
+    {
+      "month": "2025-09",
+      "rounds": 35628,
+      "single": 0.35671382059054674,
+      "mean_n": 1.7312787695071292,
+      "median_price_over_top": 0.7274267839230877,
+      "winner_hhi": 0.470710567144502,
+      "revenue_eth": 78.65927279739908
+    },
+    {
+      "month": "2025-10",
+      "rounds": 41484,
+      "single": 0.20460900588178574,
+      "mean_n": 2.049079163050815,
+      "median_price_over_top": 0.6351882228820729,
+      "winner_hhi": 0.48300986003402585,
+      "revenue_eth": 183.52955420101077
+    },
+    {
+      "month": "2025-11",
+      "rounds": 41869,
+      "single": 0.09524946858057273,
+      "mean_n": 2.5361006950249587,
+      "median_price_over_top": 0.6668988702430806,
+      "winner_hhi": 0.3417852394549137,
+      "revenue_eth": 264.18869930895517
+    },
+    {
+      "month": "2025-12",
+      "rounds": 44610,
+      "single": 0.03131584846446985,
+      "mean_n": 2.738332212508406,
+      "median_price_over_top": 0.6350740225419851,
+      "winner_hhi": 0.4513596965627182,
+      "revenue_eth": 214.2482975983699
+    },
+    {
+      "month": "2026-01",
+      "rounds": 43993,
+      "single": 0.25356306685154456,
+      "mean_n": 1.8518627963539653,
+      "median_price_over_top": 0.6771316638532376,
+      "winner_hhi": 0.45752068043421196,
+      "revenue_eth": 125.72518592730798
+    },
+    {
+      "month": "2026-02",
+      "rounds": 30421,
+      "single": 0.06410045692120575,
+      "mean_n": 2.175372275730581,
+      "median_price_over_top": 0.48155275540243075,
+      "winner_hhi": 0.3428295738965188,
+      "revenue_eth": 171.12361126475432
+    },
+    {
+      "month": "2026-03",
+      "rounds": 44519,
+      "single": 0.033648554549742804,
+      "mean_n": 2.787394146319549,
+      "median_price_over_top": 0.18051365532578886,
+      "winner_hhi": 0.6238470064402678,
+      "revenue_eth": 129.0281732256215
+    },
+    {
+      "month": "2026-04",
+      "rounds": 41243,
+      "single": 0.09109424629634119,
+      "mean_n": 2.651771209659821,
+      "median_price_over_top": 0.22120090990915234,
+      "winner_hhi": 0.5629446934662622,
+      "revenue_eth": 101.93795993848329
+    },
+    {
+      "month": "2026-05",
+      "rounds": 44613,
+      "single": 0.07822831909981395,
+      "mean_n": 2.9436487122587587,
+      "median_price_over_top": 0.23745139778850796,
+      "winner_hhi": 0.4632535069795611,
+      "revenue_eth": 83.55539268029932
+    },
+    {
+      "month": "2026-06",
+      "rounds": 43201,
+      "single": 0.0005786903080947201,
+      "mean_n": 3.5123261035624176,
+      "median_price_over_top": 0.24908640761523942,
+      "winner_hhi": 0.4385467378918571,
+      "revenue_eth": 110.35810796346442
+    },
+    {
+      "month": "2026-07",
+      "rounds": 44639,
+      "single": 0.030332220703868814,
+      "mean_n": 3.1955464952171866,
+      "median_price_over_top": 0.20009149462889253,
+      "winner_hhi": 0.5492756507359663,
+      "revenue_eth": 77.76313165454178
+    },
+    {
+      "month": "2026-08",
+      "rounds": 44469,
+      "single": 0.5704423306123367,
+      "mean_n": 1.5744900942229418,
+      "median_price_over_top": 0.9347988475962384,
+      "winner_hhi": 0.4975625774490822,
+      "revenue_eth": 50.780410403806144
+    },
+    {
+      "month": "2026-09",
+      "rounds": 9883,
+      "single": 0.8388141252656076,
+      "mean_n": 1.164322574117171,
+      "median_price_over_top": 0.6362458459850072,
+      "winner_hhi": 0.517128998782876,
+      "revenue_eth": 9.914051011828123
+    }
+  ]
+}
