@@ -1,0 +1,679 @@
+{
+ "n_blocks": 10000,
+ "n_public_contracts": 271,
+ "n_nonatomic_contracts": 58,
+ "nonatomic_min_block_frac": 0.01,
+ "public_min_senders": 10,
+ "reconcile": {
+  "n": 8629,
+  "revenue_over_block_value": {
+   "n": 8629,
+   "mean": 1.0861451759820955,
+   "p5": 1.0000965170915026,
+   "p25": 1.000269037690569,
+   "p50": 1.0014603816739585,
+   "p75": 1.0327738397273285,
+   "p95": 1.3447308681011256
+  },
+  "note": "區塊價值 = Builder 餘額變化 + 付給 Proposer；交易加總的收入還沒扣 Builder 的退款與自己的 gas，所以應 ≥ 1"
+ },
+ "composition": {
+  "sandwich": {
+   "n_tx": 2544,
+   "builder_revenue_eth": 11.394081177600745,
+   "share_of_all_revenue": 0.0263090076435675,
+   "share_of_mev": 0.08049397317879661,
+   "n_blocks_with": 1163
+  },
+  "nonatomic": {
+   "n_tx": 24020,
+   "builder_revenue_eth": 6.510065464492868,
+   "share_of_all_revenue": 0.01503178355462031,
+   "share_of_mev": 0.04599063555218959,
+   "n_blocks_with": 8027
+  },
+  "atomic_arb": {
+   "n_tx": 32739,
+   "builder_revenue_eth": 43.85245914642326,
+   "share_of_all_revenue": 0.10125561376028559,
+   "share_of_mev": 0.30979757080331344,
+   "n_blocks_with": 8862
+  },
+  "liquidation": {
+   "n_tx": 73,
+   "builder_revenue_eth": 79.44325505785564,
+   "share_of_all_revenue": 0.18343499330650845,
+   "share_of_mev": 0.5612302687850311,
+   "n_blocks_with": 61
+  },
+  "intent": {
+   "n_tx": 4851,
+   "builder_revenue_eth": 0.35211786253940836,
+   "share_of_all_revenue": 0.0008130424377875673,
+   "share_of_mev": 0.002487551680669226,
+   "n_blocks_with": 3964
+  },
+  "other": {
+   "n_tx": 2847612,
+   "builder_revenue_eth": 291.5347166148691,
+   "share_of_all_revenue": 0.6731555592972306,
+   "share_of_mev": null,
+   "n_blocks_with": 10000
+  }
+ },
+ "n_sandwich_victims": 1303,
+ "largest_single_tx_eth": {
+  "sandwich": 1.2667874724599986,
+  "nonatomic": 0.47757142717409984,
+  "atomic_arb": 6.371157511351533,
+  "liquidation": 43.14834887521227,
+  "intent": 0.003745872329172834
+ },
+ "top_tx_share_of_category": {
+  "sandwich": 0.1111794319098178,
+  "nonatomic": 0.07335892853595175,
+  "atomic_arb": 0.14528620823927463,
+  "liquidation": 0.5431342011828304,
+  "intent": 0.010638120719461096
+ },
+ "searcher_concentration": {
+  "sandwich": {
+   "n_contracts": 36,
+   "hhi_by_payment": 0.2763000655512408,
+   "top1_share": 0.40582919726902106,
+   "top3_share": 0.8367709401841161
+  },
+  "nonatomic": {
+   "n_contracts": 58,
+   "hhi_by_payment": 0.13287073817595563,
+   "top1_share": 0.2571484398164451,
+   "top3_share": 0.5489082676679591
+  },
+  "atomic_arb": {
+   "n_contracts": 1189,
+   "hhi_by_payment": 0.03513821855387954,
+   "top1_share": 0.14528620823927468,
+   "top3_share": 0.24127757532155283
+  },
+  "liquidation": {
+   "n_contracts": 40,
+   "hhi_by_payment": 0.34772714221572515,
+   "top1_share": 0.5431342011828304,
+   "top3_share": 0.8482953436351688
+  },
+  "intent": {
+   "n_contracts": 2,
+   "hhi_by_payment": 0.9987628454979538,
+   "top1_share": 0.9993810396370459,
+   "top3_share": 1.0
+  }
+ },
+ "proposer_share_by_dominant": {
+  "atomic_arb": {
+   "n": 149,
+   "mean": 0.659960783353666,
+   "p5": 0.14192731305957232,
+   "p25": 0.48238854052268126,
+   "p50": 0.7010521538983733,
+   "p75": 0.8763826537025211,
+   "p95": 1.0470360769752685,
+   "agg": 0.40287934966453925
+  },
+  "liquidation": {
+   "n": 10,
+   "mean": 0.6430144562496187,
+   "p5": 0.1843405897837133,
+   "p25": 0.4190856945465037,
+   "p50": 0.6692749046526916,
+   "p75": 0.9647741931436349,
+   "p95": 0.9996116783598886,
+   "agg": 0.9600945967257322
+  },
+  "mostly_non_mev": {
+   "n": 8315,
+   "mean": 0.647800085854713,
+   "p5": 0.3220540779314828,
+   "p25": 0.5187345360382872,
+   "p50": 0.6362017166148393,
+   "p75": 0.7620220322199059,
+   "p95": 0.9865106773392905,
+   "agg": 0.6199616937216692
+  },
+  "nonatomic": {
+   "n": 50,
+   "mean": 0.7924829529687148,
+   "p5": 0.2257674603808251,
+   "p25": 0.7452836094016497,
+   "p50": 0.8377315510766165,
+   "p75": 0.9168478967639336,
+   "p95": 1.0418656838249711,
+   "agg": 0.8316884498497005
+  },
+  "sandwich": {
+   "n": 105,
+   "mean": 0.8371162552321025,
+   "p5": 0.40273891295009284,
+   "p25": 0.727595275732306,
+   "p50": 0.8892131665860672,
+   "p75": 1.0,
+   "p95": 1.0914575970099953,
+   "agg": 0.8832507628566422
+  }
+ },
+ "rival_by_dominant": {
+  "atomic_arb": {
+   "rival_over_value": {
+    "n": 118,
+    "mean": 0.6769034069799494,
+    "p5": 0.13841313216935108,
+    "p25": 0.46158867829700106,
+    "p50": 0.7689352199409296,
+    "p75": 0.8957158619407388,
+    "p95": 1.0239728074212668
+   },
+   "winning_bid_over_rival": {
+    "n": 118,
+    "mean": 1.1422841298378308,
+    "p5": 0.8016101361329565,
+    "p25": 0.9941255924915373,
+    "p50": 1.000279243825192,
+    "p75": 1.0247999386267816,
+    "p95": 1.6909714295511644
+   }
+  },
+  "liquidation": {
+   "rival_over_value": {
+    "n": 9,
+    "mean": 0.6655153510961515,
+    "p5": 0.16990607801107716,
+    "p25": 0.44853397979188747,
+    "p50": 0.8415696688955125,
+    "p75": 0.9980144462143046,
+    "p95": 1.0011674828892834
+   },
+   "winning_bid_over_rival": {
+    "n": 9,
+    "mean": 1.0164604739083833,
+    "p5": 0.9779394821361982,
+    "p25": 0.999846257574877,
+    "p50": 1.0000142383189132,
+    "p75": 1.0284516866575577,
+    "p95": 1.080259300335008
+   }
+  },
+  "mostly_non_mev": {
+   "rival_over_value": {
+    "n": 6719,
+    "mean": 0.7486857767668003,
+    "p5": 0.30982328889608773,
+    "p25": 0.5224709352381054,
+    "p50": 0.6474327954246497,
+    "p75": 0.7717746470707129,
+    "p95": 1.091533288610551
+   },
+   "winning_bid_over_rival": {
+    "n": 6719,
+    "mean": Infinity,
+    "p5": 0.6882882910824623,
+    "p25": 0.9985982390582652,
+    "p50": 1.0002883166355858,
+    "p75": 1.0189391285210503,
+    "p95": 1.1664026278730284
+   }
+  },
+  "nonatomic": {
+   "rival_over_value": {
+    "n": 38,
+    "mean": 0.8376495170965612,
+    "p5": 0.4142304243980184,
+    "p25": 0.7965391628276625,
+    "p50": 0.8645787320294773,
+    "p75": 0.9426554534150958,
+    "p95": 1.0418847449264357
+   },
+   "winning_bid_over_rival": {
+    "n": 38,
+    "mean": 0.9605689057879246,
+    "p5": 0.7865627323193914,
+    "p25": 0.9968882007072821,
+    "p50": 1.000021869365368,
+    "p75": 1.003138921884915,
+    "p95": 1.0535334998060446
+   }
+  },
+  "sandwich": {
+   "rival_over_value": {
+    "n": 97,
+    "mean": 0.8502089181760301,
+    "p5": 0.39050537272082303,
+    "p25": 0.75423252558543,
+    "p50": 0.8820024236957982,
+    "p75": 1.0085722299323627,
+    "p95": 1.0848837890277085
+   },
+   "winning_bid_over_rival": {
+    "n": 97,
+    "mean": 1.0158667462883548,
+    "p5": 0.5815058993209562,
+    "p25": 1.000002077043393,
+    "p50": 1.0015591019772327,
+    "p75": 1.012035830423446,
+    "p95": 1.1082655692534338
+   }
+  }
+ },
+ "by_public_exclusive": {
+  "exclusive": {
+   "share": {
+    "n": 50,
+    "mean": 0.7924829529687148,
+    "p5": 0.2257674603808251,
+    "p25": 0.7452836094016497,
+    "p50": 0.8377315510766165,
+    "p75": 0.9168478967639336,
+    "p95": 1.0418656838249711
+   },
+   "rival_over_value": {
+    "n": 38,
+    "mean": 0.8376495170965612,
+    "p5": 0.4142304243980184,
+    "p25": 0.7965391628276625,
+    "p50": 0.8645787320294773,
+    "p75": 0.9426554534150958,
+    "p95": 1.0418847449264357
+   },
+   "agg_share": 0.8316884498497005
+  },
+  "mostly_non_mev": {
+   "share": {
+    "n": 8315,
+    "mean": 0.647800085854713,
+    "p5": 0.3220540779314828,
+    "p25": 0.5187345360382872,
+    "p50": 0.6362017166148393,
+    "p75": 0.7620220322199059,
+    "p95": 0.9865106773392905
+   },
+   "rival_over_value": {
+    "n": 6719,
+    "mean": 0.7486857767668003,
+    "p5": 0.30982328889608773,
+    "p25": 0.5224709352381054,
+    "p50": 0.6474327954246497,
+    "p75": 0.7717746470707129,
+    "p95": 1.091533288610551
+   },
+   "agg_share": 0.6199616937216692
+  },
+  "public": {
+   "share": {
+    "n": 264,
+    "mean": 0.7297784397028908,
+    "p5": 0.17438249304335693,
+    "p25": 0.5720001194459748,
+    "p50": 0.788325621519076,
+    "p75": 0.9527602386829074,
+    "p95": 1.0862159572627916
+   },
+   "rival_over_value": {
+    "n": 224,
+    "mean": 0.7514933269936355,
+    "p5": 0.16971288630868583,
+    "p25": 0.608327758389804,
+    "p50": 0.8091555666400133,
+    "p75": 0.9767143321404717,
+    "p95": 1.0822952898614562
+   },
+   "agg_share": 0.7971931779527152
+  }
+ },
+ "regression_share_on_mev_mix": {
+  "n": 6976,
+  "r2": 0.17786369346440978,
+  "coef": {
+   "const": {
+    "b": 0.2296765136922639,
+    "se": 0.01824229501323257,
+    "p": 0.0
+   },
+   "f_sandwich": {
+    "b": 0.4388533905590336,
+    "se": 0.028866986548837053,
+    "p": 0.0
+   },
+   "f_nonatomic": {
+    "b": 0.3631899847808929,
+    "se": 0.045184914940640364,
+    "p": 1.1102230246251565e-15
+   },
+   "f_atomic_arb": {
+    "b": 0.22794879988365357,
+    "se": 0.031257720158516904,
+    "p": 3.377298440909726e-13
+   },
+   "f_liquidation": {
+    "b": 0.5251940816565832,
+    "se": 0.18351148518334484,
+    "p": 0.004223457056476088
+   },
+   "f_intent": {
+    "b": 0.38030484291507327,
+    "se": 0.2986657533323162,
+    "p": 0.20293776032112731
+   },
+   "log_block_value": {
+    "b": -0.09354175604339164,
+    "se": 0.003991740170598067,
+    "p": 0.0
+   }
+  }
+ },
+ "regression_share_on_mev_mix_with_competition": {
+  "n": 6976,
+  "r2": 0.5558488463462097,
+  "coef": {
+   "const": {
+    "b": 0.14818210205976595,
+    "se": 0.012322184954321382,
+    "p": 0.0
+   },
+   "f_sandwich": {
+    "b": 0.18753364984802354,
+    "se": 0.018718147424812585,
+    "p": 0.0
+   },
+   "f_nonatomic": {
+    "b": 0.14740287470340777,
+    "se": 0.029641313076753408,
+    "p": 6.754119146190618e-07
+   },
+   "f_atomic_arb": {
+    "b": 0.10371551330639714,
+    "se": 0.01814709889733479,
+    "p": 1.1405643096651374e-08
+   },
+   "f_liquidation": {
+    "b": 0.2640245978871962,
+    "se": 0.08873909339265147,
+    "p": 0.00293715720666321
+   },
+   "f_intent": {
+    "b": 0.01806262529402164,
+    "se": 0.18418305391516804,
+    "p": 0.9218804219262775
+   },
+   "rival_best_over_V_clip1.5": {
+    "b": 0.501577248880968,
+    "se": 0.015969595936355233,
+    "p": 0.0
+   },
+   "winner_is_top2": {
+    "b": -0.06346535171524592,
+    "se": 0.004845486485626957,
+    "p": 0.0
+   },
+   "log_block_value": {
+    "b": -0.04891041557567786,
+    "se": 0.003305159660876828,
+    "p": 0.0
+   }
+  }
+ },
+ "by_winner_builder": {
+  "Titan (titanbuilder.xyz)": {
+   "blocks_share": 0.5226561594622784,
+   "nonatomic_share": 0.5845212357328151,
+   "atomic_arb_share": 0.39925499686179494,
+   "sandwich_share": 0.4210539671078127
+  },
+  "✨ Quasar (quasar.win) ✨": {
+   "blocks_share": 0.1963147525785143,
+   "nonatomic_share": 0.05856761036365181,
+   "atomic_arb_share": 0.052335612451831194,
+   "sandwich_share": 0.013635912939022356
+  },
+  "BuilderNet": {
+   "blocks_share": 0.1435855834975084,
+   "nonatomic_share": 0.19730149774172204,
+   "atomic_arb_share": 0.14289583246776463,
+   "sandwich_share": 0.1246053765110386
+  },
+  "Eureka (eurekabuilder.xyz)": {
+   "blocks_share": 0.054467493336423686,
+   "nonatomic_share": 0.030769957906560414,
+   "atomic_arb_share": 0.29257385075574277,
+   "sandwich_share": 0.005288579898264757
+  },
+  "Builder+ www.btcs.com/builder": {
+   "blocks_share": 0.030826283462741917,
+   "nonatomic_share": 0.07984168105346863,
+   "atomic_arb_share": 0.08158402642804988,
+   "sandwich_share": 0.25522061436709476
+  },
+  "bombora.build 🌊": {
+   "blocks_share": 0.030015065476880286,
+   "nonatomic_share": 0.02117218923433474,
+   "atomic_arb_share": 0.011884100894585034,
+   "sandwich_share": 0.0015603803839318356
+  },
+  "ethgas-fast-rpc docs.ethgas.com": {
+   "blocks_share": 0.010198168965117627,
+   "nonatomic_share": 0.00024644651620248244,
+   "atomic_arb_share": 0.0004440280802888337,
+   "sandwich_share": 0.0
+  },
+  "bobTheBuilder.xyz": {
+   "blocks_share": 0.006837408737976591,
+   "nonatomic_share": 0.00564820463959502,
+   "atomic_arb_share": 0.015932239291217176,
+   "sandwich_share": 0.17715007068336883
+  }
+ },
+ "builder_take_of_searcher_profit": {
+  "atomic_arb": {
+   "n": 16905,
+   "mean": 2626340218.795638,
+   "p5": 0.0064087042969696376,
+   "p25": 0.09464497715734389,
+   "p50": 0.2828581762677411,
+   "p75": 0.582216016094099,
+   "p95": 0.8952070797870517,
+   "agg": 0.14849408948983497,
+   "gross_eth_sum": 191.49702071735857,
+   "coverage_of_category_tx": 0.5163566388710712
+  },
+  "liquidation": {
+   "n": 7,
+   "mean": 0.7873020189942258,
+   "p5": 0.2530110267127668,
+   "p25": 0.7305326321569015,
+   "p50": 0.9892427480869209,
+   "p75": 0.9992379894222814,
+   "p95": 0.999937595211266,
+   "agg": 0.9869376309303495,
+   "gross_eth_sum": 13.496669927710121,
+   "coverage_of_category_tx": 0.0958904109589041
+  },
+  "sandwich": {
+   "n": 236,
+   "mean": 0.7653497590662045,
+   "p5": 0.26388646666672944,
+   "p25": 0.6660472313144532,
+   "p50": 0.8510129719010588,
+   "p75": 0.9364330756638597,
+   "p95": 0.983613490053515,
+   "agg": 0.8816132936215042,
+   "gross_eth_sum": 0.6653547184566678,
+   "coverage_of_category_tx": 0.18553459119496854
+  }
+ },
+ "sandwich": {
+  "n_pairs": 1272,
+  "n_pairs_eth_profit": 236,
+  "searcher_gross_eth_sum": 0.6653547184566678,
+  "builder_payment_eth_sum": 0.5865855647651915,
+  "note": "受害者損失 ≥ 攻擊者毛利（攻擊者賺的錢來自受害者多付的價差），所以毛利是受害者損失的下界；只算獲利全為 ETH 的配對"
+ },
+ "spot_check": {
+  "sandwich": [
+   {
+    "tx": "https://etherscan.io/tx/0x1480ffa67ad56a7a2c78bbc9aa21f3f4f84f697e923eb69db8168ac07a7b2c86",
+    "block": 26389341,
+    "pos": 33,
+    "builder_payment_eth": 4e-06
+   },
+   {
+    "tx": "https://etherscan.io/tx/0xce6244cd0ac9f110ea582796c3d5f189455c0068eece0f26b48ae91849c767e3",
+    "block": 26395693,
+    "pos": 91,
+    "builder_payment_eth": 0.0
+   },
+   {
+    "tx": "https://etherscan.io/tx/0x5c27c3896233dd7ff99c105397484627030da107570e886959cd158b92d2b58c",
+    "block": 26391739,
+    "pos": 2,
+    "builder_payment_eth": 0.0
+   },
+   {
+    "tx": "https://etherscan.io/tx/0xabdf16b5d46de3cb30da3dc0da717f10b86495774e948d79ee6d0d54af2d8291",
+    "block": 26349201,
+    "pos": 109,
+    "builder_payment_eth": 0.0
+   },
+   {
+    "tx": "https://etherscan.io/tx/0x86706ffbd905631e337990377e034fad1f17d4018d49a40f0f5869562e632361",
+    "block": 26421103,
+    "pos": 5,
+    "builder_payment_eth": 0.0
+   }
+  ],
+  "nonatomic": [
+   {
+    "tx": "https://etherscan.io/tx/0x7d941bb061ca4fcf9953de1c74203b64e4bb8541a45c5d15b7ff5150673913cf",
+    "block": 26361938,
+    "pos": 38,
+    "builder_payment_eth": 2.9e-05
+   },
+   {
+    "tx": "https://etherscan.io/tx/0xa6d4a75b3d548008ea4dd89319bf6e95d39225a2d7e03e1f8966194d6a9391f4",
+    "block": 26378938,
+    "pos": 396,
+    "builder_payment_eth": 9.1e-05
+   },
+   {
+    "tx": "https://etherscan.io/tx/0xaeea32d489139e825e78136e6a9d33a6d9a6425f517486dad6a9bd96cfee4afe",
+    "block": 26387881,
+    "pos": 239,
+    "builder_payment_eth": 5e-06
+   },
+   {
+    "tx": "https://etherscan.io/tx/0x3ce775a441d8a6e9c475ddd84472ba0c4574c877f668872a74b6c23c2397d393",
+    "block": 26353297,
+    "pos": 0,
+    "builder_payment_eth": 0.0
+   },
+   {
+    "tx": "https://etherscan.io/tx/0x17be37c973db78cfc0ca2acd204fb854beca5bf5798bfa50404e147168651287",
+    "block": 26412005,
+    "pos": 85,
+    "builder_payment_eth": 9.6e-05
+   }
+  ],
+  "atomic_arb": [
+   {
+    "tx": "https://etherscan.io/tx/0x2045cf287d8666ef11fb18e4ce215ba04e72c37996e7be88f96a6862ac89c2b2",
+    "block": 26357411,
+    "pos": 337,
+    "builder_payment_eth": 0.0
+   },
+   {
+    "tx": "https://etherscan.io/tx/0xe89fbf2cdbbb96c5d8d39ba2b231d2321a200968e1dc10904f108f53865f1afc",
+    "block": 26370196,
+    "pos": 4,
+    "builder_payment_eth": 0.000114
+   },
+   {
+    "tx": "https://etherscan.io/tx/0x5a1501256d0df3583ef2d95c653db904f87bf8ab88196a868cbb0bfaa2f3480f",
+    "block": 26379046,
+    "pos": 83,
+    "builder_payment_eth": 5.1e-05
+   },
+   {
+    "tx": "https://etherscan.io/tx/0x9b96ce9bc67bd25b1b969025b0a00677d4aa80d92b5f7fd0f59a835bcd21454f",
+    "block": 26409328,
+    "pos": 93,
+    "builder_payment_eth": 1e-05
+   },
+   {
+    "tx": "https://etherscan.io/tx/0x9ffd8a1e938ab5b72e02c076edc2da9388da6961825ff981ee845d1b50a4f8ea",
+    "block": 26437022,
+    "pos": 136,
+    "builder_payment_eth": 4.5e-05
+   }
+  ],
+  "liquidation": [
+   {
+    "tx": "https://etherscan.io/tx/0x4b19ba3e7371ae7b1beddbaea9c1601cce172bd6b8b7fc1c053c989df526cdee",
+    "block": 26352044,
+    "pos": 8,
+    "builder_payment_eth": 1.4e-05
+   },
+   {
+    "tx": "https://etherscan.io/tx/0x5a0c9cc0ee3fcbda79ab4bdd784995c5b79aa64ae13eaeceaf8f04c84091ce8b",
+    "block": 26414135,
+    "pos": 170,
+    "builder_payment_eth": 0.102836
+   },
+   {
+    "tx": "https://etherscan.io/tx/0x274137cd38573780b710038693c6792d9d5345a9c6354b503790ef1ae928b8aa",
+    "block": 26415751,
+    "pos": 228,
+    "builder_payment_eth": 3.9e-05
+   },
+   {
+    "tx": "https://etherscan.io/tx/0xaa75178c4d211b8986200aab80c2339a899dcbe0d5b382dafd1aba8e74c91383",
+    "block": 26372985,
+    "pos": 26,
+    "builder_payment_eth": 0.15277
+   },
+   {
+    "tx": "https://etherscan.io/tx/0x124f1ef36b39beeffde1e661655d93729bf48c6aa7c2851db33b25e675921d60",
+    "block": 26421121,
+    "pos": 38,
+    "builder_payment_eth": 0.00217
+   }
+  ],
+  "intent": [
+   {
+    "tx": "https://etherscan.io/tx/0x89fb82841d0272aa57ad6abfd04d0df107b667fc90f9a533b2fbb44203ad9c60",
+    "block": 26348071,
+    "pos": 132,
+    "builder_payment_eth": 2.8e-05
+   },
+   {
+    "tx": "https://etherscan.io/tx/0x2acdd6b7219dbd3c91e9bac5fa3f3b1b748c9e505460bc7bb4870dca9093f902",
+    "block": 26378163,
+    "pos": 54,
+    "builder_payment_eth": 0.000338
+   },
+   {
+    "tx": "https://etherscan.io/tx/0x216bc49c3ca135742f5bf26d75892176eb6aa3234d8c3d4db4a170eca2fea2d2",
+    "block": 26348146,
+    "pos": 127,
+    "builder_payment_eth": 3.1e-05
+   },
+   {
+    "tx": "https://etherscan.io/tx/0x1c5aa1ef015502ea69103abf99539e44a735471f0eb98e377002beca486cb185",
+    "block": 26376907,
+    "pos": 53,
+    "builder_payment_eth": 6e-06
+   },
+   {
+    "tx": "https://etherscan.io/tx/0x8c5d9f2fc7b989fe65677c1865675867e145adb10a4686123c19688dd90d8f53",
+    "block": 26372246,
+    "pos": 108,
+    "builder_payment_eth": 4e-06
+   }
+  ]
+ }
+}

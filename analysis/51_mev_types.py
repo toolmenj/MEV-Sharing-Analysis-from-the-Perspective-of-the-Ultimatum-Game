@@ -4,7 +4,7 @@
 輸出：results/ext_mev_types.json、report/figures/ext_mev_*.png
 
 三個問題：
-  A. 組成：付給 Builder 的錢裡，各種 MEV 各占多少；依影響分成「有益／中性或有爭議／有害」三類
+  A. 組成：付給 Builder 的錢裡，各種 MEV 各占多少
   B. 區塊層：區塊價值主要來自哪一類 MEV 時，Proposer 分到的比例有沒有不同
   C. 交易層：Searcher 把利潤的幾成付給 Builder（只算獲利全部是 ETH 的交易）；三明治受害者損失的下界
 用法：python analysis/51_mev_types.py
@@ -30,9 +30,6 @@ RAW, PROC, RES, FIG = ROOT / "data" / "raw", ROOT / "data" / "processed", ROOT /
 ETH = 1e18
 CATS = ["sandwich", "nonatomic", "atomic_arb", "liquidation", "intent", "other"]
 MEV = CATS[:-1]
-IMPACT = {"atomic_arb": "beneficial", "liquidation": "beneficial", "intent": "beneficial",
-          "nonatomic": "contested", "sandwich": "harmful"}
-BUCKETS = ["beneficial", "contested", "harmful"]
 LABEL = {"sandwich": "sandwich", "nonatomic": "non-atomic (CEX-DEX?)", "atomic_arb": "atomic arbitrage",
          "liquidation": "liquidation", "intent": "intent settlement", "other": "other (non-MEV)"}
 SEED = 20261209
@@ -78,7 +75,7 @@ def main():
     na_keep = C.finalize_nonatomic(blocks)
     out = {"n_blocks": len(blocks), "n_public_contracts": len(public), "n_nonatomic_contracts": len(na_keep),
            "nonatomic_min_block_frac": C.NONATOMIC_MIN_BLOCK_FRAC,
-           "public_min_senders": C.PUBLIC_MIN_SENDERS, "impact": IMPACT}
+           "public_min_senders": C.PUBLIC_MIN_SENDERS, }
 
     # ---------- 每個區塊的各類收入 ----------
     rows = []
@@ -124,30 +121,6 @@ def main():
     out["composition"] = comp
     out["n_sandwich_victims"] = int(tx["victim"].sum())
 
-    def bucket_shares(df, excl_liq=False):
-        cats = [c for c in MEV if not (excl_liq and c == "liquidation")]
-        s = {k: float(sum(df[c].sum() for c in cats if IMPACT[c] == k)) for k in BUCKETS}
-        t = sum(s.values())
-        return {k: v / t for k, v in s.items()}
-
-    rng = np.random.default_rng(SEED)
-    boot = {"incl_liq": defaultdict(list), "excl_liq": defaultdict(list)}
-    idx = np.arange(len(bd))
-    for _ in range(1000):
-        bs = bd.iloc[rng.choice(idx, len(idx))]
-        for key, ex in (("incl_liq", False), ("excl_liq", True)):
-            for k, v in bucket_shares(bs, ex).items():
-                boot[key][k].append(v)
-    out["impact_buckets"] = {}
-    for key, ex in (("incl_liq", False), ("excl_liq", True)):
-        pt = bucket_shares(bd, ex)
-        out["impact_buckets"][key] = {k: {"share": pt[k], "ci95": [float(np.percentile(boot[key][k], 2.5)),
-                                                                    float(np.percentile(boot[key][k], 97.5))]}
-                                      for k in BUCKETS}
-    # 每個區塊各自算比例再取平均（不讓少數大區塊主導）
-    has = bd[bd["mev"] > 0]
-    out["impact_buckets"]["per_block_mean"] = {
-        k: float((has[[c for c in MEV if IMPACT[c] == k]].sum(axis=1) / has["mev"]).mean()) for k in BUCKETS}
     out["largest_single_tx_eth"] = {c: float(tx[tx["cat"] == c]["pay"].max()) if (tx["cat"] == c).any() else None
                                     for c in MEV}
     out["top_tx_share_of_category"] = {
@@ -165,7 +138,9 @@ def main():
     out["searcher_concentration"] = conc
 
     # ---------- B. 區塊層：Proposer 分潤 ----------
-    v = m[(m["block_value_eth"] > 0) & (m["payment_tx_from_miner"] == True)].copy()  # noqa: E712
+    # 樣本與 04_analyze.py 第 5 節相同：鏈上資料完整、Builder 不是 Proposer 本人、付款交易由 Builder 位址發出、區塊價值 > 0
+    v = m[(m["chain_ok"] == True) & ~m["miner_is_proposer"].fillna(False).astype(bool)  # noqa: E712
+          & (m["block_value_eth"] > 0) & (m["payment_tx_from_miner"] == True)].copy()  # noqa: E712
     v["share"] = v["winning_bid_eth"] / v["block_value_eth"]
     for c in MEV:
         v[f"f_{c}"] = v[c] / v["revenue"].where(v["revenue"] > 0)
@@ -178,17 +153,28 @@ def main():
     v["dominant"] = v.apply(dom, axis=1)
     out["proposer_share_by_dominant"] = {k: {**q(g["share"]), "agg": float(g["winning_bid_eth"].sum() / g["block_value_eth"].sum())}
                                          for k, g in v.groupby("dominant")}
+    # 第四部分的關鍵：第二名離第一名多近（對手最高出價 ÷ 區塊價值、得標者領先對手多少）
+    v["rival_over_value"] = v["rival_best_before_eth"] / v["block_value_eth"]
+    v["win_over_rival"] = v["winning_bid_eth"] / v["rival_best_before_eth"]
+    out["rival_by_dominant"] = {k: {"rival_over_value": q(g["rival_over_value"]),
+                                    "winning_bid_over_rival": q(g["win_over_rival"])}
+                                for k, g in v.groupby("dominant")}
+    v["exclusive"] = np.where(v["dominant"] == "nonatomic", "exclusive",
+                              np.where(v["dominant"].isin(["atomic_arb", "sandwich", "liquidation", "intent"]),
+                                       "public", "mostly_non_mev"))
+    out["by_public_exclusive"] = {k: {"share": q(g["share"]), "rival_over_value": q(g["rival_over_value"]),
+                                      "agg_share": float(g["winning_bid_eth"].sum() / g["block_value_eth"].sum())}
+                                  for k, g in v.groupby("exclusive")}
     rb = v[(v["share"] >= 0) & (v["share"] <= 1.5) & v["rival_best_before_eth"].notna() & (v["revenue"] > 0)].copy()
-    rb["rival_over_value"] = rb["rival_best_before_eth"] / rb["block_value_eth"]
     fs = [f"f_{c}" for c in MEV]
     out["regression_share_on_mev_mix"] = ols(
         rb["share"].values, [rb[f].values for f in fs] + [np.log(rb["block_value_eth"].values)],
         fs + ["log_block_value"])
     out["regression_share_on_mev_mix_with_competition"] = ols(
         rb["share"].values,
-        [rb[f].values for f in fs] + [rb["rival_over_value"].values, rb["winner_is_top2"].astype(float).values,
+        [rb[f].values for f in fs] + [rb["rival_over_value"].clip(upper=1.5).values, rb["winner_is_top2"].astype(float).values,
                                       np.log(rb["block_value_eth"].values)],
-        fs + ["rival_best_over_V", "winner_is_top2", "log_block_value"])
+        fs + ["rival_best_over_V_clip1.5", "winner_is_top2", "log_block_value"])
     # 非原子 MEV 是否集中在特定 Builder（獨家訂單流）
     wl = v.groupby("winner_label")
     excl = pd.DataFrame({"blocks_share": wl.size() / len(v),
@@ -250,21 +236,6 @@ def main():
 
     # ---------- 圖 ----------
     FIG.mkdir(exist_ok=True, parents=True)
-    col = {"beneficial": "#228833", "contested": "#CCBB44", "harmful": "#EE6677"}
-    fig, ax = plt.subplots(figsize=(6.4, 3.2))
-    for j, key in enumerate(["incl_liq", "excl_liq"]):
-        left = 0
-        for k in BUCKETS:
-            w = out["impact_buckets"][key][k]["share"]
-            ax.barh(j, w, left=left, color=col[k], label=k if j == 0 else None)
-            if w > 0.04:
-                ax.text(left + w / 2, j, f"{w:.0%}", ha="center", va="center", fontsize=9)
-            left += w
-    ax.set_yticks([0, 1], ["all MEV", "excl. liquidation"])
-    ax.set_xlim(0, 1); ax.set_xlabel("share of MEV payments to builders")
-    ax.legend(ncol=3, loc="upper center", bbox_to_anchor=(0.5, 1.25), frameon=False)
-    fig.tight_layout(); fig.savefig(FIG / "ext_mev_impact.png", dpi=160); plt.close(fig)
-
     order = [k for k in ["atomic_arb", "nonatomic", "sandwich", "liquidation", "intent", "mostly_non_mev"]
              if k in out["proposer_share_by_dominant"] and out["proposer_share_by_dominant"][k]["n"] >= 10]
     fig, ax = plt.subplots(figsize=(6.4, 3.4))
@@ -284,7 +255,7 @@ def main():
                         label=f"{LABEL[c]} (n={len(s)})")
         ax.set_xlabel("builder payment / searcher gross profit"); ax.set_ylabel("density"); ax.legend(fontsize=8)
         fig.tight_layout(); fig.savefig(FIG / "ext_mev_builder_take.png", dpi=160); plt.close(fig)
-    print(json.dumps({k: out[k] for k in ["n_blocks", "reconcile", "impact_buckets", "proposer_share_by_dominant",
+    print(json.dumps({k: out[k] for k in ["n_blocks", "reconcile", "by_public_exclusive", "proposer_share_by_dominant",
                                           "builder_take_of_searcher_profit", "sandwich"]},
                      ensure_ascii=False, indent=1))
 
