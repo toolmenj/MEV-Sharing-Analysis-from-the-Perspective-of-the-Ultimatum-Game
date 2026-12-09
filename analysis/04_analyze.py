@@ -6,6 +6,7 @@
 """
 import gzip
 import json
+import os
 from collections import Counter, defaultdict
 from pathlib import Path
 
@@ -25,6 +26,10 @@ for d in (PROC, RES, FIG):
 ETH = 1e18
 GENESIS = 1606824023
 out = {}
+# 擴展分析：設環境變數 MEV_EXT=1 → 改用 10,000 個 slot 的樣本（11_fetch_bids_10k.py）與全部區塊的鏈上資料
+# （10_fetch_chain_all.py），結果另存成 *_10k，不覆蓋原本的結果。
+EXT = os.environ.get("MEV_EXT") == "1"
+SUF = "_10k" if EXT else ""
 
 
 def jl(path):
@@ -111,9 +116,18 @@ hourly_hhi = win.groupby("hour_bin")["entity"].apply(hhi)
 out["daily"] = daily.reset_index().to_dict("records")
 
 # ---------------------------------------------------------------- 3. 抽樣 slot 的全部出價
-sample = json.loads((RAW / "sample_slots.json").read_text(encoding="utf-8"))
-chain = {int(r["slot"]): r for r in jl(RAW / "chain_sample.jsonl")}
-payfix = {int(r["slot"]): r for r in jl(RAW / "chain_payment_fix.jsonl")}
+if EXT:
+    sample = json.loads((RAW / "sample_slots_10k.json").read_text(encoding="utf-8"))
+    # chain_all 已經在抓的時候判斷好付款型態 → 讓下面的程式一律走「補查」那條路
+    chain, payfix = {}, {}
+    for r in jl(RAW / "chain_all.jsonl"):
+        s_ = int(r["slot"])
+        chain[s_] = {**r, "last_tx_from": None, "last_tx_value": None}
+        payfix[s_] = r
+else:
+    sample = json.loads((RAW / "sample_slots.json").read_text(encoding="utf-8"))
+    chain = {int(r["slot"]): r for r in jl(RAW / "chain_sample.jsonl")}
+    payfix = {int(r["slot"]): r for r in jl(RAW / "chain_payment_fix.jsonl")}
 recs = []
 bid_counts = []
 slot_relays = dl.groupby("slot")["relay"].agg(set).to_dict()
@@ -226,7 +240,7 @@ for s in sample:
         r["chain_ok"] = False
     recs.append(r)
 df = pd.DataFrame(recs)
-df.to_csv(PROC / "slots.csv", index=False, lineterminator="\n")
+df.to_csv(PROC / f"slots{SUF}.csv", index=False, lineterminator="\n")
 
 out["sample"] = {
     "slots_sampled": len(sample), "slots_with_bids": int(len(df)),
@@ -385,14 +399,14 @@ ax.hist(a["ratio_before"].clip(0, 1.2), bins=60, color="#4477aa")
 ax.axvline(1, color="k", ls="--", lw=1)
 ax.set_xlabel("best rival bid / winning bid  (model: = 1)")
 ax.set_ylabel("slots")
-fig.tight_layout(); fig.savefig(FIG / "emp_rival_ratio_hist.png", dpi=160); plt.close(fig)
+fig.tight_layout(); fig.savefig(FIG / f"emp_rival_ratio_hist{SUF}.png", dpi=160); plt.close(fig)
 
 fig, ax = plt.subplots(figsize=(4.6, 4.4))
 ax.loglog(a["rival_best_before_eth"].clip(lower=1e-4), a["winning_bid_eth"], ".", ms=3, alpha=0.5, color="#4477aa")
 lim = [a["winning_bid_eth"].min() * 0.8, a["winning_bid_eth"].max() * 1.2]
 ax.plot(lim, lim, "k--", lw=1)
 ax.set_xlabel("best rival bid (ETH)"); ax.set_ylabel("winning bid (ETH)")
-fig.tight_layout(); fig.savefig(FIG / "emp_win_vs_rival.png", dpi=160); plt.close(fig)
+fig.tight_layout(); fig.savefig(FIG / f"emp_win_vs_rival{SUF}.png", dpi=160); plt.close(fig)
 
 fig, ax = plt.subplots(figsize=(6, 3.8))
 ax.hist(valid["share"].clip(0, 1.3), bins=65, color="#228833")
@@ -400,13 +414,13 @@ for x_, ls in [(0.2, ":"), (0.5, ":"), (1.0, "--")]:
     ax.axvline(x_, color="k", ls=ls, lw=1)
 ax.set_xlabel("proposer share = payment / block value")
 ax.set_ylabel("slots")
-fig.tight_layout(); fig.savefig(FIG / "emp_share_hist.png", dpi=160); plt.close(fig)
+fig.tight_layout(); fig.savefig(FIG / f"emp_share_hist{SUF}.png", dpi=160); plt.close(fig)
 
 fig, ax = plt.subplots(figsize=(4.6, 4.4))
 ax.plot(valid["rival_over_value"].clip(0, 1.3), valid["share"].clip(0, 1.3), ".", ms=3, alpha=0.5, color="#228833")
 ax.plot([0, 1.3], [0, 1.3], "k--", lw=1)
 ax.set_xlabel("best rival bid / block value"); ax.set_ylabel("proposer share")
-fig.tight_layout(); fig.savefig(FIG / "emp_share_vs_rival.png", dpi=160); plt.close(fig)
+fig.tight_layout(); fig.savefig(FIG / f"emp_share_vs_rival{SUF}.png", dpi=160); plt.close(fig)
 
 fig, ax1 = plt.subplots(figsize=(6.4, 3.8))
 ax1.bar(range(len(daily)), daily["hhi"], color="#ccbb44")
@@ -414,7 +428,7 @@ ax1.set_xticks(range(len(daily))); ax1.set_xticklabels([d[5:] for d in daily.ind
 ax1.set_ylabel("builder HHI (daily)"); ax1.set_ylim(0, 1)
 ax2 = ax1.twinx(); ax2.plot(range(len(daily)), daily["median_bid_eth"], "o-", color="#aa3377")
 ax2.set_ylabel("median winning bid (ETH)")
-fig.tight_layout(); fig.savefig(FIG / "emp_daily.png", dpi=160); plt.close(fig)
+fig.tight_layout(); fig.savefig(FIG / f"emp_daily{SUF}.png", dpi=160); plt.close(fig)
 
 fig, ax = plt.subplots(figsize=(6, 3.8))
 top = share.iloc[:8]
@@ -423,8 +437,8 @@ ax.set_xticks(range(len(top)))
 ascii_only = lambda t: t.encode("ascii", "ignore").decode().strip()
 ax.set_xticklabels([(ascii_only(entity_label.get(e, "")) or e[:8])[:22] for e in top.index], rotation=40, ha="right", fontsize=8)
 ax.set_ylabel("share of MEV-Boost blocks")
-fig.tight_layout(); fig.savefig(FIG / "emp_builder_share.png", dpi=160); plt.close(fig)
+fig.tight_layout(); fig.savefig(FIG / f"emp_builder_share{SUF}.png", dpi=160); plt.close(fig)
 
-(RES / "empirical.json").write_text(json.dumps(out, indent=2, ensure_ascii=False, default=float),
+(RES / f"empirical{SUF}.json").write_text(json.dumps(out, indent=2, ensure_ascii=False, default=float),
                                     encoding="utf-8", newline="\n")
 print(json.dumps(out, indent=2, ensure_ascii=False, default=float))
