@@ -123,13 +123,13 @@ pres.addSection({ title: "開場" });
     { text: "立場　", options: { bold: true, color: H.accent3 } },
     { text: "驗證者把區塊交給 Builder，拿到的錢約是自己建塊的 " },
     { text: "2.5 倍", options: { bold: true, color: H.accent3 } },
-    { text: "。MEV 是維護者的重要收入，我們研究它有多少能透過競爭分給維護者。" },
+    { text: "（粗估）。MEV 是維護者的重要收入，我們研究它有多少能透過競爭分給維護者。" },
   ], { x: 0.75, y: 1.2, w: 8.5, h: 0.9, fontSize: 15, valign: "middle" });
   const cards = [
     { tag: "理論", color: H.accent1, big: "第二名", desc: "得標價等於第二名 Builder 願意出的價，不看家數" },
     { tag: "資料", color: H.accent2, big: "0.9997", desc: "對手最高出價 ÷ 得標價的中位數，價格貼著第二名" },
-    { tag: "但是", color: H.accent4, big: "64%", desc: "Proposer 只拿到區塊價值的 64%，第一名留三成多" },
-    { tag: "原因", color: H.accent3, big: "不是 MEV", desc: "MEV 為主的區塊反而分最多；差距推測來自私有訂單流" },
+    { tag: "但是", color: H.accent4, big: "64%", desc: "Proposer 只拿到區塊價值的 64%，得標價比區塊價值低三成多（毛額）" },
+    { tag: "MEV", color: H.accent3, big: "大部分付出", desc: "三明治、CEX-DEX 多出來的錢大部分付給 Proposer；差距原因未明" },
   ];
   cards.forEach((c, i) => {
     const x = 0.5 + i * 2.3;
@@ -138,7 +138,7 @@ pres.addSection({ title: "開場" });
     T(s, c.big, { x: x + 0.15, y: 3.0, w: 1.85, h: 0.65, fontSize: 24, bold: true, color: c.color, valign: "middle" });
     T(s, c.desc, { x: x + 0.2, y: 3.75, w: 1.75, h: 1.1, fontSize: 12 });
   });
-  s.addNotes(note("45 秒", "先講立場和結論。\n我們站在維護區塊鏈的驗證者這一邊。驗證者把區塊外包給專業的 Builder，拿到的錢大約是自己建塊的 2.5 倍，所以 MEV 是維護者的重要收入。我們研究的是：這份價值有多少能分到維護者手上。\n結論四句話：第一，理論上 Proposer 拿到的是第二名 Builder 願意出的價。第二，資料上，得標價和對手出價的比值是 0.9997，理論成立。第三，但 Proposer 只拿到 64%，第一名 Builder 留下三成多。第四，我們把一萬個區塊的交易逐筆分類，發現讓第一名領先的不是 MEV，MEV 多的區塊反而競爭最激烈；差距推測來自私下只送給特定 Builder 的一般交易。\n（出處：report.md 3.5 節、3.3 節、3.4 節、第四部分）"));
+  s.addNotes(note("45 秒", "先講立場和結論。\n我們站在維護區塊鏈的驗證者這一邊。驗證者把區塊外包給專業的 Builder，拿到的錢大約是自己建塊的 2.5 倍（這是粗估），所以 MEV 是維護者的重要收入。我們研究的是：這份價值有多少能分到維護者手上。\n結論四句話：第一，理論上 Proposer 拿到的是第二名 Builder 願意出的價。第二，資料上，得標價和對手出價的比值是 0.9997，理論成立。第三，但 Proposer 只拿到 64%，得標價比區塊價值低三成多；這是毛額，Builder 事後的退款量不到。第四，我們把一萬個區塊的交易逐筆分類，發現三明治、CEX-DEX 這些 MEV 多出來的錢大部分付給了 Proposer；差距集中在最大的幾家 Builder，原因我們的資料還無法判斷。\n（出處：report.md 3.5 節、3.3 節、3.4 節、第四部分）"));
 }
 
 // ================= 3. 最後通牒賽局 =================
@@ -287,7 +287,7 @@ pres.addSection({ title: "鏈上資料實證" });
   s.addText("資料：14 天、92,587 個區塊的公開出價", { placeholder: "title" });
   const stats = [
     { big: "14 天", lab: "2026/11/4 – 11/18\n7 個 relay 的公開資料" },
-    { big: "92,587", lab: "個經 MEV-Boost 成交的\n區塊，全部算分潤" },
+    { big: "92,587", lab: "個成交區塊，其中\n79,758 個能算分潤" },
     { big: "10,000", lab: "個抽樣區塊看全部出價\n並逐筆分類交易" },
     { big: "21 家", lab: "每個區塊出價的\nBuilder 數（中位數）" },
   ];
@@ -304,7 +304,7 @@ pres.addSection({ title: "鏈上資料實證" });
     objectName: nm("chart"),
   });
   T(s, "得標很集中（前三家 84%），但每個區塊都有很多家在搶。", { x: 5.3, y: 4.45, w: 4.2, h: 0.55, fontSize: 14, bold: true });
-  s.addNotes(note("40 秒", "資料全部公開。我們抓了 11 月 4 日到 18 日共 14 天、7 個 relay 的 92,587 個成交區塊，全部都算了分潤；再隨機抽 10,000 個區塊，抓下所有出價，也把區塊裡每一筆交易抓下來分類。\n右邊是得標市占：Titan 一家 53%，前三家 84%，非常集中。但每個區塊有出價的 Builder 中位數是 21 家。得標集中，可是每個區塊都有很多家在搶，正好對應模型說的：要看第二名多強，不是看家數。\n（出處：report.md 3.1、3.2、5.1 節）"));
+  s.addNotes(note("40 秒", "資料全部公開。我們抓了 11 月 4 日到 18 日共 14 天、7 個 relay 的 92,587 個成交區塊，其中 79,758 個找得到付款交易，都算了分潤；再隨機抽 10,000 個區塊，抓下所有出價，也把區塊裡每一筆交易抓下來分類。\n右邊是得標市占：Titan 一家 53%，前三家 84%，非常集中。但每個區塊有出價的 Builder 中位數是 21 家。得標集中，可是每個區塊都有很多家在搶，正好對應模型說的：要看第二名多強，不是看家數。\n（出處：report.md 3.1、3.2、5.1 節）"));
 }
 
 // ================= 9. 發現一 =================
@@ -346,11 +346,11 @@ pres.addSection({ title: "鏈上資料實證" });
   T(s, "64%", { x: 6.2, y: 1.65, w: 3.3, h: 1.0, fontSize: 54, bold: true, color: H.accent3, valign: "middle" });
   T(s, [
     { text: "全部 79,758 個可算的區塊：仍是 64%。", options: { breakLine: true, bold: true } },
-    { text: "比實驗室的四到五成高，但離 100% 還很遠：第一名的區塊比第二名願意出的價值高一截。" },
+    { text: "比實驗室的四到五成高，但離 100% 還很遠：得標價比區塊價值低三成多。這是毛額，Builder 事後的退款量不到。" },
   ], { x: 6.2, y: 2.75, w: 3.3, h: 1.4, fontSize: 13, paraSpaceAfter: 6 });
   card(s, 6.2, 4.2, 3.3, 0.8, H.lt2, { shadow: false });
-  T(s, "第一名憑什麼？下一段用交易分類回答。", { x: 6.35, y: 4.2, w: 3.0, h: 0.8, fontSize: 13, bold: true, valign: "middle", color: H.accent4 });
-  s.addNotes(note("50 秒", "第二個發現：既然價格貼著第二名，Proposer 應該拿很多才對。但得標價除以區塊價值，中位數只有 64%。全部 79,758 個能算的區塊重算，也還是 64%。\n這和第一個發現不矛盾：價格等於第二名願意出的價，但第一名的區塊本身就比第二名值錢，第二名大約只有第一名的六成多。\n左圖是各 Builder 的差別：市占最大的 Titan，Proposer 只拿 58%；小 Builder 像 bombora 交出 90%，Builder+ 甚至倒貼。迴歸也顯示 Builder 家數和集中度不顯著，有解釋力的是對手出價強度和得標者是不是前兩大。\n另外兩個預測：外部選項只在約 4% 的區塊可能是決定因素；分潤低於 20% 的區塊照樣被採用，看不到公平偏好。\n被問到時補充：Builder 留下的三成多是毛額，事後退給訂單流提供者的部分量不到。\n（出處：report.md 3.4–3.6、5.1 節）"));
+  T(s, "這段差距和 MEV 有關嗎？下一段把收入拆開看。", { x: 6.35, y: 4.2, w: 3.0, h: 0.8, fontSize: 13, bold: true, valign: "middle", color: H.accent4 });
+  s.addNotes(note("50 秒", "第二個發現：既然價格貼著第二名，Proposer 應該拿很多才對。但得標價除以區塊價值，中位數只有 64%。全部 79,758 個能算的區塊重算，也還是 64%。\n這和第一個發現不矛盾：價格等於第二名願意出的價，但得標者的區塊價值比這個價高出三成多。\n左圖是各 Builder 的差別：市占最大的 Titan，Proposer 只拿 58%；小 Builder 像 bombora 交出 90%，Builder+ 甚至倒貼。迴歸也顯示 Builder 家數和集中度不顯著，有差別的是誰得標：前兩大得標時 Proposer 少拿 6 到 11 個百分點。\n另外兩個預測：外部選項只在約 4% 的區塊可能是決定因素；分潤低於 20% 的區塊照樣被採用，看不到公平偏好。\n被問到時補充：Builder 留下的三成多是毛額，事後退給訂單流提供者的部分量不到。\n（出處：report.md 3.4–3.6、5.1 節）"));
 }
 
 // ================= 11. MEV 來源（一） =================
@@ -360,7 +360,7 @@ pres.addSection({ title: "MEV 來源與 Builder 競爭" });
   s.addText("全部 MEV 依種類拆開：哪一種拉開差距？", { placeholder: "title" });
   const kinds = [
     { tag: "公開型", color: H.accent2, ex: "原子套利、三明治、清算", how: "Searcher 把同一筆送給多家 Builder", eff: "V₁、V₂ 一起變大\n→ 差距不變，Proposer 分得多" },
-    { tag: "獨家型", color: H.accent4, ex: "疑似 CEX-DEX 套利", how: "只送給特定 Builder", eff: "只有 V₁ 變大\n→ 差距變大，退回最後通牒" },
+    { tag: "獨家型", color: H.accent4, ex: "疑似 CEX-DEX 套利（待檢驗）", how: "假設只送給特定 Builder", eff: "只有 V₁ 變大\n→ 差距變大，退回最後通牒" },
   ];
   kinds.forEach((k, i) => {
     const y = 1.3 + i * 1.85;
@@ -376,38 +376,38 @@ pres.addSection({ title: "MEV 來源與 Builder 競爭" });
     objectName: nm("chart"),
   });
   T(s, "10,000 個區塊、約 291 萬筆交易逐筆分類；MEV 約占三分之一。", { x: 5.4, y: 4.6, w: 4.1, h: 0.4, fontSize: 12, color: H.accent5 });
-  s.addNotes(note("50 秒", "前面的區塊價值已經包含全部 MEV，但只是一個總數。這一段把它拆開：10,000 個區塊、約 291 萬筆交易，每一筆都分類成三明治、原子套利、清算、意圖結算、疑似 CEX-DEX 套利，或一般交易。逐筆加總和前面量到的區塊價值對得上。\n右圖是 Builder 收入的來源：三分之二是一般手續費，MEV 約占三分之一；清算的比例很不穩，最大的一筆就占清算的一半。\n拆開後要問：哪一種錢會拉開第一名和第二名的差距？模型告訴我們，要看這筆錢是不是每家 Builder 都拿得到。公開型，例如套利、三明治、清算：Searcher 會把同一筆交易送給很多家 Builder，第一名和第二名一起變大，差距不變。獨家型，例如中心化交易所和鏈上之間的套利：只送給特定 Builder，只有第一名變大，差距拉開，就會退回最後通牒。\n（出處：report.md 4.1–4.3 節、results/ext_mev_types.json:20-63）"));
+  s.addNotes(note("50 秒", "前面的區塊價值已經包含全部 MEV，但只是一個總數。這一段把它拆開：10,000 個區塊、約 291 萬筆交易，每一筆都分類成三明治、原子套利、清算、意圖結算、疑似 CEX-DEX 套利，或一般交易。逐筆加總和前面量到的區塊價值對得上。\n右圖是 Builder 收入的來源：三分之二是一般手續費，MEV 約占三分之一；清算的比例很不穩，最大的一筆就占清算的一半。\n拆開後要問：哪一種錢會拉開第一名和第二名的差距？模型告訴我們，要看這筆錢是不是每家 Builder 都拿得到。公開型，例如套利、三明治、清算：Searcher 會把同一筆交易送給很多家 Builder，第一名和第二名一起變大，差距不變。獨家型：只送給特定 Builder，只有第一名變大，差距拉開，就會退回最後通牒。我們先假設中心化交易所和鏈上之間的套利屬於這一型，下一張用資料檢驗。\n（出處：report.md 4.1–4.3 節、results/ext_mev_types.json:20-63）"));
 }
 
 // ================= 12. MEV 來源（二） =================
 {
   const s = pres.addSlide({ masterName: "CONTENT", sectionTitle: "MEV 來源與 Builder 競爭" });
-  s.addText("結果相反：MEV 多的區塊，Proposer 分得更多", { placeholder: "title" });
-  s.addChart(pres.charts.BAR, [{ name: "Proposer 分潤（中位數）", labels: ["一般手續費為主", "原子套利為主", "疑似 CEX-DEX 為主", "三明治為主"], values: [63.6, 70.1, 83.8, 88.9] }], {
-    x: 0.5, y: 1.25, w: 5.0, h: 3.4, barDir: "col", chartColors: [H.accent3], ...chartBase(),
-    title: "區塊價值主要來自…時的 Proposer 分潤（%）", showValue: true, dataLabelPosition: "outEnd", dataLabelFormatCode: "0.0", valAxisMinVal: 0, valAxisMaxVal: 100, valAxisHidden: true, barGapWidthPct: 50, catAxisLabelFontSize: 10,
+  s.addText("MEV 多出來的錢，大部分付給 Proposer", { placeholder: "title" });
+  s.addChart(pres.charts.BAR, [{ name: "Proposer 分潤（中位數）", labels: ["一般手續費為主", "原子套利為主", "三明治為主", "疑似 CEX-DEX 為主"], values: [57.4, 64.4, 75.7, 81.7] }], {
+    x: 0.5, y: 1.25, w: 5.0, h: 3.1, barDir: "col", chartColors: [H.accent3], ...chartBase(),
+    title: "只看 Titan 得標的區塊：Proposer 分潤（%）", showValue: true, dataLabelPosition: "outEnd", dataLabelFormatCode: "0.0", valAxisMinVal: 0, valAxisMaxVal: 100, valAxisHidden: true, barGapWidthPct: 50, catAxisLabelFontSize: 10,
     objectName: nm("chart"),
   });
-  T(s, "區塊數：8,315／149／50／105", { x: 0.5, y: 4.7, w: 5.0, h: 0.3, fontSize: 11, color: H.accent5 });
+  T(s, "區塊數：4,385／66／31／24（樣本小）。MEV 為主的區塊只占全部的 3.6%。例外：原子套利為主的區塊，Builder 留下的是兩倍多。", { x: 0.5, y: 4.4, w: 5.0, h: 0.6, fontSize: 11, color: H.accent5 });
   T(s, [
-    { text: "MEV 是大家搶得到的", options: { bold: true, breakLine: true } },
-    { text: "MEV 為主的區塊，第二名更接近第一名（對手出價 ÷ 區塊價值 0.81–0.87，一般手續費為主只有 0.65）。" },
-  ], { x: 5.8, y: 1.3, w: 3.7, h: 1.5, fontSize: 13, paraSpaceAfter: 4 });
+    { text: "餅變大很多，Builder 只多留一點", options: { bold: true, breakLine: true } },
+    { text: "Titan：一般 → 三明治、CEX-DEX 為主的區塊\n區塊價值 0.014 → 0.035 ETH（2.4 倍）\nBuilder 留下 0.006 → 0.008 ETH（多三到四成）" },
+  ], { x: 5.8, y: 1.3, w: 3.7, h: 1.5, fontSize: 12, paraSpaceAfter: 4 });
   card(s, 5.8, 2.9, 3.7, 1.15, H.lt2, { shadow: false });
   T(s, [
-    { text: "線索：Quasar", options: { bold: true, color: H.accent1, breakLine: true } },
-    { text: "贏了 19.6% 的區塊，卻只拿到 5% 的套利、1% 的三明治收入。" },
+    { text: "差距在誰身上", options: { bold: true, color: H.accent1, breakLine: true } },
+    { text: "Titan、BuilderNet：每個區塊留約 0.006 ETH\nQuasar：只有 0.002 ETH" },
   ], { x: 5.95, y: 2.95, w: 3.45, h: 1.05, fontSize: 12, valign: "middle" });
   card(s, 5.8, 4.15, 3.7, 0.85, H.dk1, { shadow: false });
-  T(s, "差距推測來自只送給特定 Builder 的一般交易（私有訂單流）", { x: 5.95, y: 4.15, w: 3.45, h: 0.85, fontSize: 12, bold: true, color: H.lt1, valign: "middle" });
-  s.addNotes(note("60 秒", "結果和預測相反。左圖把區塊依「價值主要來自哪一類」分組：一般手續費為主的區塊，Proposer 只拿 64%；原子套利為主 70%；疑似 CEX-DEX 為主 84%；三明治為主 89%。\n原因是 MEV 多半大家都搶得到：MEV 為主的區塊，第二名的出價占區塊價值 0.81 到 0.87，一般手續費為主的只有 0.65。迴歸控制對手出價和得標者以後，MEV 占比越高，分潤仍越高。\n那差距從哪來？線索是 Quasar：它贏了將近兩成的區塊，卻幾乎沒有 MEV。我們推測，很多錢包和交易機器人把使用者的交易私下只送給特定 Builder，這才是第一名的優勢。這與 Gupta 等人 2023 年的論點一致。我們沒有交易池資料，所以這是推測。\n被問到時可補充：三明治收入有 43% 集中在兩家市占不到 4% 的小 Builder；Searcher 把利潤付給 Builder 的比例，三明治 85%、原子套利 28%。\n（出處：report.md 4.4–4.6 節、results/ext_mev_types.json:111-471）"));
+  T(s, "差距的原因本研究無法判斷；\n文獻指向私有訂單流", { x: 5.95, y: 4.15, w: 3.45, h: 0.85, fontSize: 12, bold: true, color: H.lt1, valign: "middle" });
+  s.addNotes(note("60 秒", "左圖只看 Titan 得標的區塊，這樣比較的是同一家 Builder。一般手續費為主的區塊，Proposer 拿 57%；原子套利為主 64%；三明治為主 76%；疑似 CEX-DEX 為主 82%。MEV 為主的區塊，Proposer 分得比較多。\n為什麼？看 Builder 每個區塊實際留下多少錢，一樣只看 Titan。三明治、CEX-DEX 為主的區塊，價值大約是一般區塊的 2.4 倍，從 0.014 變成 0.035 ETH；但 Builder 留下的只從 0.006 變成 0.008 ETH。粗略算，多出來的錢大約九成付給了 Proposer。這符合模型：每家 Builder 都拿得到的錢，會被競爭出價出掉。連上一張假設是獨家型的 CEX-DEX 也一樣，表示它沒有那麼獨家。\n那差距在誰身上？Titan 和 BuilderNet 每個區塊留下約 0.006 ETH，Quasar 只有 0.002 ETH。至於原因，我們的資料無法判斷；文獻（Gupta 等人 2023）認為是私下只送給特定 Builder 的交易，但我們沒有交易池資料可以驗證。\n要照實說的限制：MEV 為主的區塊只有 314 個，占 3.6%，Titan 的三明治、CEX-DEX 各只有 31、24 個；原子套利是例外，Titan 留下的是一般區塊的兩倍多（0.014 ETH），而且全部 Builder 用金額加總，原子套利為主的區塊 Proposer 只拿 40%。「約九成」是拿各組中位數相減的粗估。\n被問到時可補充：全部 Builder 一起看，三明治為主是 89%，但其中一半的區塊是兩家倒貼的小 Builder 得標，拿掉它們是 78%。\n（出處：results/ext_mev_checks.json 的 share_by_builder_and_dominant、keep_eth_by_builder_and_dominant、block_value_eth_by_builder_and_dominant、keep_eth_by_builder、share_by_dominant_excl_subsidy_builders；results/ext_mev_types.json:120）"));
 }
 
 // ================= 13. 擴展 =================
 pres.addSection({ title: "擴展與結論" });
 {
   const s = pres.addSlide({ masterName: "CONTENT", sectionTitle: "擴展與結論" });
-  s.addText("同一個模型，套到別的拍賣也成立", { placeholder: "title" });
+  s.addText("套到別的拍賣：方向一致，還不能說因果", { placeholder: "title" });
   s.addChart(pres.charts.BAR, [
     { name: "拍賣方拿到的比例", labels: ["前期\n2025/4–2026/2", "後期\n2026/3–9"], values: [55.2, 23.8] },
     { name: "最大一家的得標比例", labels: ["前期\n2025/4–2026/2", "後期\n2026/3–9"], values: [51.2, 62.3] },
@@ -427,7 +427,7 @@ pres.addSection({ title: "擴展與結論" });
     T(s, e.big, { x: 6.0, y: y + 0.12, w: 3.3, h: 0.6, fontSize: 24, bold: true, color: e.c, valign: "middle" });
     T(s, e.d, { x: 6.0, y: y + 0.75, w: 3.3, h: 0.75, fontSize: 12 });
   });
-  s.addNotes(note("40 秒", "我們把同一個模型套到其他地方。Arbitrum 鏈上的 Timeboost 每 60 秒拍賣一次交易優先權，規則就是付第二高價。前期拍賣方拿到最高出價的 55%；2026 年 3 月以後一家獨大，最大一家贏了 62% 的輪次，拍賣方的比例掉到 24%。方向符合模型：競爭變弱，就往最後通牒退。但我們不知道 3 月發生了什麼，所以只能說方向一致，不能說是因果。\n使用者不在我們的研究範圍，只提一句：MEV-Share 已經退給使用者 4,654 ETH。\n（出處：report.md 5.3、5.4 節）"));
+  s.addNotes(note("40 秒", "我們把同一個模型套到其他地方，結果方向一致，但還不能說是因果。Arbitrum 鏈上的 Timeboost 每 60 秒拍賣一次交易優先權，規則就是付第二高價。前期拍賣方拿到最高出價的 55%；2026 年 3 月以後一家獨大，最大一家贏了 62% 的輪次，拍賣方的比例掉到 24%。方向符合模型：競爭變弱，就往最後通牒退。但我們不知道 3 月發生了什麼，所以只能說方向一致，不能說是因果。\n使用者不在我們的研究範圍，只提一句：MEV-Share 已經退給使用者 4,654 ETH。\n（出處：report.md 5.3、5.4 節）"));
 }
 
 // ================= 14. 結論 =================
@@ -436,8 +436,8 @@ pres.addSection({ title: "擴展與結論" });
   s.addText("結論：盯緊第一名和第二名的差距", { placeholder: "title" });
   const pts = [
     { h: "理論", d: "得標價 = 競爭、外部選項、公平門檻取最大；有競爭時就是第二名的價值。" },
-    { h: "資料", d: "價格貼著第二名（0.9997），但 Proposer 只拿 64%，第一名留三成多。" },
-    { h: "來源", d: "讓第一名領先的不是 MEV；MEV 為主的區塊反而分最多。推測是私有訂單流。" },
+    { h: "資料", d: "價格貼著第二名（0.9997），但 Proposer 只拿 64%。\n得標價比區塊價值低三成多（毛額）。" },
+    { h: "MEV", d: "三明治、CEX-DEX 多出來的錢大部分付給 Proposer。\n差距集中在 Titan、BuilderNet，原因還無法判斷。" },
     { h: "含意", d: "要讓維護者分得更多，該盯的是第一名和第二名的差距，不是 Builder 有幾家。" },
   ];
   pts.forEach((p, i) => {
@@ -447,7 +447,7 @@ pres.addSection({ title: "擴展與結論" });
     T(s, p.d, { x: 2.0, y, w: 7.5, h: 0.7, fontSize: 14, color: H.lt1, valign: "middle" });
   });
   T(s, "限制：資料只有 14 天；Builder 留下的是毛額；MEV 分類規則是自己寫的；私有訂單流沒有交易池資料可直接驗證。", { x: 0.5, y: 4.6, w: 8.4, h: 0.5, fontSize: 12, color: H.accent5 });
-  s.addNotes(note("50 秒", "總結四點。\n理論：得標價是競爭、外部選項、公平門檻三者取最大，有競爭時就是第二名的價值。\n資料：價格確實貼著第二名，但 Proposer 只拿到 64%，第一名 Builder 留下三成多。\n來源：讓第一名領先的不是 MEV，MEV 多的區塊競爭最激烈、Proposer 分最多；差距推測來自只送給特定 Builder 的一般交易。\n含意：要讓維護區塊鏈的驗證者分得更多，該盯的不是 Builder 有幾家，而是第一名和第二名的差距。對使用者的傷害不在我們的研究範圍，有 MEV-Share 這類機制可以減少。\n限制是資料只有 14 天、Builder 留下的是毛額、MEV 分類規則是我們自己寫的、私有訂單流沒辦法直接驗證。謝謝大家。\n（出處：report.md 第 6 節）"));
+  s.addNotes(note("50 秒", "總結四點。\n理論：得標價是競爭、外部選項、公平門檻三者取最大，有競爭時就是第二名的價值。\n資料：價格確實貼著第二名，但 Proposer 只拿到 64%，得標價比區塊價值低三成多，這是毛額。\nMEV：三明治、CEX-DEX 這些 MEV 多出來的錢大部分付給了 Proposer；差距集中在 Titan 和 BuilderNet，原因我們的資料無法判斷，文獻指向私有訂單流。\n含意：要讓維護區塊鏈的驗證者分得更多，該盯的不是 Builder 有幾家，而是第一名和第二名的差距。對使用者的傷害不在我們的研究範圍，有 MEV-Share 這類機制可以減少。\n限制是資料只有 14 天、Builder 留下的是毛額、MEV 分類規則是我們自己寫的、私有訂單流沒辦法直接驗證。謝謝大家。\n（出處：report.md 第 6 節）"));
 }
 
 // ================= 附錄：名詞小抄 =================

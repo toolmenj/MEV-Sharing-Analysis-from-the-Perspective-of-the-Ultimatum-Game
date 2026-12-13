@@ -1,0 +1,968 @@
+{
+  "n_blocks": 8629,
+  "n_mev_dominant": 314,
+  "share_mev_dominant": 0.0363889210800788,
+  "winner_mix_by_dominant": {
+    "atomic_arb": {
+      "Builder+ www.btcs.com/builder": 0.11409395973154363,
+      "BuilderNet": 0.2080536912751678,
+      "Eureka (eurekabuilder.xyz)": 0.040268456375838924,
+      "Quasar (quasar.win)": 0.14093959731543623,
+      "Titan (titanbuilder.xyz)": 0.4429530201342282,
+      "bobTheBuilder.xyz": 0.020134228187919462,
+      "bombora.build": 0.026845637583892617,
+      "ethgas-fast-rpc docs.ethgas.com": 0.0,
+      "others": 0.006711409395973154
+    },
+    "liquidation": {
+      "Builder+ www.btcs.com/builder": 0.0,
+      "BuilderNet": 0.4,
+      "Eureka (eurekabuilder.xyz)": 0.1,
+      "Quasar (quasar.win)": 0.1,
+      "Titan (titanbuilder.xyz)": 0.4,
+      "bobTheBuilder.xyz": 0.0,
+      "bombora.build": 0.0,
+      "ethgas-fast-rpc docs.ethgas.com": 0.0,
+      "others": 0.0
+    },
+    "mostly_non_mev": {
+      "Builder+ www.btcs.com/builder": 0.02597714972940469,
+      "BuilderNet": 0.1413108839446783,
+      "Eureka (eurekabuilder.xyz)": 0.05532170775706555,
+      "Quasar (quasar.win)": 0.20084185207456404,
+      "Titan (titanbuilder.xyz)": 0.5273601924233313,
+      "bobTheBuilder.xyz": 0.0037282020444978953,
+      "bombora.build": 0.030306674684305472,
+      "ethgas-fast-rpc docs.ethgas.com": 0.0105832832230908,
+      "others": 0.004570054119061936
+    },
+    "nonatomic": {
+      "Builder+ www.btcs.com/builder": 0.08,
+      "BuilderNet": 0.24,
+      "Eureka (eurekabuilder.xyz)": 0.02,
+      "Quasar (quasar.win)": 0.02,
+      "Titan (titanbuilder.xyz)": 0.48,
+      "bobTheBuilder.xyz": 0.02,
+      "bombora.build": 0.06,
+      "ethgas-fast-rpc docs.ethgas.com": 0.0,
+      "others": 0.08
+    },
+    "sandwich": {
+      "Builder+ www.btcs.com/builder": 0.2761904761904762,
+      "BuilderNet": 0.1619047619047619,
+      "Eureka (eurekabuilder.xyz)": 0.01904761904761905,
+      "Quasar (quasar.win)": 0.009523809523809525,
+      "Titan (titanbuilder.xyz)": 0.29523809523809524,
+      "bobTheBuilder.xyz": 0.22857142857142856,
+      "bombora.build": 0.0,
+      "ethgas-fast-rpc docs.ethgas.com": 0.0,
+      "others": 0.009523809523809525
+    }
+  },
+  "subsidy_builders_share_of_blocks_by_dominant": {
+    "atomic_arb": 0.1342281879194631,
+    "liquidation": 0.0,
+    "mostly_non_mev": 0.029705351773902586,
+    "nonatomic": 0.1,
+    "sandwich": 0.5047619047619047
+  },
+  "share_by_dominant_all": {
+    "atomic_arb": {
+      "n": 149,
+      "median": 0.7010521538983733,
+      "mean": 0.659960783353666
+    },
+    "liquidation": {
+      "n": 10,
+      "median": 0.6692749046526916,
+      "mean": 0.6430144562496187
+    },
+    "mostly_non_mev": {
+      "n": 8315,
+      "median": 0.6362017166148393,
+      "mean": 0.647800085854713
+    },
+    "nonatomic": {
+      "n": 50,
+      "median": 0.8377315510766165,
+      "mean": 0.7924829529687148
+    },
+    "sandwich": {
+      "n": 105,
+      "median": 0.8892131665860672,
+      "mean": 0.8371162552321025
+    }
+  },
+  "share_by_dominant_excl_subsidy_builders": {
+    "atomic_arb": {
+      "n": 129,
+      "median": 0.680577936699654,
+      "mean": 0.6218364446869438
+    },
+    "liquidation": {
+      "n": 10,
+      "median": 0.6692749046526916,
+      "mean": 0.6430144562496187
+    },
+    "mostly_non_mev": {
+      "n": 8068,
+      "median": 0.6302387957560944,
+      "mean": 0.6363606886158659
+    },
+    "nonatomic": {
+      "n": 45,
+      "median": 0.8331936741666579,
+      "mean": 0.7772398334122106
+    },
+    "sandwich": {
+      "n": 52,
+      "median": 0.781977823998359,
+      "mean": 0.7474671586742686
+    }
+  },
+  "share_by_builder": {
+    "Builder+ www.btcs.com/builder": {
+      "n": 266,
+      "median": 1.0787586608093571,
+      "mean": 1.0309663883868776
+    },
+    "BuilderNet": {
+      "n": 1239,
+      "median": 0.6081274279570555,
+      "mean": 0.5901570883103829
+    },
+    "Eureka (eurekabuilder.xyz)": {
+      "n": 470,
+      "median": 0.6909163779432239,
+      "mean": 0.6767400528300549
+    },
+    "Quasar (quasar.win)": {
+      "n": 1694,
+      "median": 0.7664657737166447,
+      "mean": 0.7480448306330039
+    },
+    "Titan (titanbuilder.xyz)": {
+      "n": 4510,
+      "median": 0.5767868546458966,
+      "mean": 0.5685593667271579
+    },
+    "bobTheBuilder.xyz": {
+      "n": 59,
+      "median": 0.9737066755888947,
+      "mean": 0.8450363367203151
+    },
+    "bombora.build": {
+      "n": 259,
+      "median": 0.9857233455479978,
+      "mean": 1.0030127663180972
+    },
+    "ethgas-fast-rpc docs.ethgas.com": {
+      "n": 88,
+      "median": 0.9760405685839797,
+      "mean": 0.969287636466147
+    },
+    "others": {
+      "n": 44,
+      "median": 0.9750635144885669,
+      "mean": 1.5661000834236463
+    }
+  },
+  "share_by_builder_and_dominant": {
+    "Builder+ www.btcs.com/builder": {
+      "atomic_arb": {
+        "n": 17,
+        "median": 1.0184848256823271,
+        "mean": 0.9297014586595521
+      },
+      "mostly_non_mev": {
+        "n": 216,
+        "median": 1.0816316775740507,
+        "mean": 1.038484346073732
+      },
+      "nonatomic": {
+        "n": 4,
+        "median": 1.0416626258986512,
+        "mean": 0.9120887862215671
+      },
+      "sandwich": {
+        "n": 29,
+        "median": 1.0457771344165203,
+        "mean": 1.0507296764443
+      }
+    },
+    "BuilderNet": {
+      "atomic_arb": {
+        "n": 31,
+        "median": 0.6862434697939626,
+        "mean": 0.5881256085158549
+      },
+      "liquidation": {
+        "n": 4,
+        "median": 0.4654527785057265,
+        "mean": 0.5850359068135251
+      },
+      "mostly_non_mev": {
+        "n": 1175,
+        "median": 0.6034813770111307,
+        "mean": 0.5856736338113804
+      },
+      "nonatomic": {
+        "n": 12,
+        "median": 0.8088026558772308,
+        "mean": 0.7675065772479056
+      },
+      "sandwich": {
+        "n": 17,
+        "median": 0.7950618253173668,
+        "mean": 0.7797644864689471
+      }
+    },
+    "Eureka (eurekabuilder.xyz)": {
+      "atomic_arb": {
+        "n": 6,
+        "median": 0.39499041871907414,
+        "mean": 0.4296802926207828
+      },
+      "liquidation": {
+        "n": 1,
+        "median": 0.9978610090530358,
+        "mean": 0.9978610090530358
+      },
+      "mostly_non_mev": {
+        "n": 460,
+        "median": 0.6908201173865282,
+        "mean": 0.6785156719189763
+      },
+      "nonatomic": {
+        "n": 1,
+        "median": 0.8537150482352832,
+        "mean": 0.8537150482352832
+      },
+      "sandwich": {
+        "n": 2,
+        "median": 0.7604789671918109,
+        "mean": 0.7604789671918109
+      }
+    },
+    "Quasar (quasar.win)": {
+      "atomic_arb": {
+        "n": 21,
+        "median": 0.8239322999083115,
+        "mean": 0.7601624293116762
+      },
+      "liquidation": {
+        "n": 1,
+        "median": 0.8655137454154322,
+        "mean": 0.8655137454154322
+      },
+      "mostly_non_mev": {
+        "n": 1670,
+        "median": 0.7660830580425203,
+        "mean": 0.7475691875626311
+      },
+      "nonatomic": {
+        "n": 1,
+        "median": 0.9771288843700218,
+        "mean": 0.9771288843700218
+      },
+      "sandwich": {
+        "n": 1,
+        "median": 0.9413462173840762,
+        "mean": 0.9413462173840762
+      }
+    },
+    "Titan (titanbuilder.xyz)": {
+      "atomic_arb": {
+        "n": 66,
+        "median": 0.6440637340521324,
+        "mean": 0.6016552984154169
+      },
+      "liquidation": {
+        "n": 4,
+        "median": 0.527377915254162,
+        "mean": 0.5566565451934045
+      },
+      "mostly_non_mev": {
+        "n": 4385,
+        "median": 0.5741171615918438,
+        "mean": 0.5661672862091489
+      },
+      "nonatomic": {
+        "n": 24,
+        "median": 0.8170166735588759,
+        "mean": 0.7273791730326934
+      },
+      "sandwich": {
+        "n": 31,
+        "median": 0.7569605940560429,
+        "mean": 0.7150392865608896
+      }
+    },
+    "bobTheBuilder.xyz": {
+      "atomic_arb": {
+        "n": 3,
+        "median": 1.0,
+        "mean": 0.7707768526226916
+      },
+      "mostly_non_mev": {
+        "n": 31,
+        "median": 0.9898618553790026,
+        "mean": 0.9028083670066587
+      },
+      "nonatomic": {
+        "n": 1,
+        "median": 1.0,
+        "mean": 1.0
+      },
+      "sandwich": {
+        "n": 24,
+        "median": 0.9073760838274324,
+        "mean": 0.7732397471426707
+      }
+    },
+    "bombora.build": {
+      "atomic_arb": {
+        "n": 4,
+        "median": 0.5798402402785656,
+        "mean": 0.6835786473281334
+      },
+      "mostly_non_mev": {
+        "n": 252,
+        "median": 0.9893301580545234,
+        "mean": 1.0093458386301148
+      },
+      "nonatomic": {
+        "n": 3,
+        "median": 0.9900372589327293,
+        "mean": 0.8969468507619061
+      }
+    },
+    "ethgas-fast-rpc docs.ethgas.com": {
+      "mostly_non_mev": {
+        "n": 88,
+        "median": 0.9760405685839797,
+        "mean": 0.969287636466147
+      }
+    }
+  },
+  "block_value_eth_by_dominant": {
+    "atomic_arb": {
+      "n": 149,
+      "median": 0.0424602929640026,
+      "mean": 0.18309697162574254
+    },
+    "liquidation": {
+      "n": 10,
+      "median": 0.4851364530591625,
+      "mean": 6.082522853147018
+    },
+    "mostly_non_mev": {
+      "n": 8315,
+      "median": 0.0117903161995984,
+      "mean": 0.030833877377098973
+    },
+    "nonatomic": {
+      "n": 50,
+      "median": 0.030598736811903948,
+      "mean": 0.04773477878875492
+    },
+    "sandwich": {
+      "n": 105,
+      "median": 0.0405932038607387,
+      "mean": 0.09394999125474687
+    }
+  },
+  "keep_eth_by_dominant": {
+    "atomic_arb": {
+      "n": 149,
+      "median": 0.009538378777778592,
+      "mean": 0.10933098277161674
+    },
+    "liquidation": {
+      "n": 10,
+      "median": 0.03884868549836105,
+      "mean": 0.24272552737978192
+    },
+    "mostly_non_mev": {
+      "n": 8315,
+      "median": 0.004135418609454699,
+      "mean": 0.011718054534386438
+    },
+    "nonatomic": {
+      "n": 50,
+      "median": 0.004911734654215202,
+      "mean": 0.008034314614016984
+    },
+    "sandwich": {
+      "n": 105,
+      "median": 0.0044070621537921,
+      "mean": 0.010968589808616834
+    }
+  },
+  "keep_eth_by_builder": {
+    "Builder+ www.btcs.com/builder": {
+      "n": 266,
+      "median": -0.0008122425686692509,
+      "mean": -0.006186308878758961
+    },
+    "BuilderNet": {
+      "n": 1239,
+      "median": 0.0060658133884137,
+      "mean": 0.015442457711432557
+    },
+    "Eureka (eurekabuilder.xyz)": {
+      "n": 470,
+      "median": 0.0029074408507736,
+      "mean": 0.024612282849939143
+    },
+    "Quasar (quasar.win)": {
+      "n": 1694,
+      "median": 0.0019081732826258004,
+      "mean": 0.002983296114875554
+    },
+    "Titan (titanbuilder.xyz)": {
+      "n": 4510,
+      "median": 0.0060477369140152,
+      "mean": 0.01835510168482891
+    },
+    "bobTheBuilder.xyz": {
+      "n": 59,
+      "median": 0.0005308072861762003,
+      "mean": 0.008382040410791393
+    },
+    "bombora.build": {
+      "n": 259,
+      "median": 7.922093610129985e-05,
+      "mean": 0.0013450746581390542
+    },
+    "ethgas-fast-rpc docs.ethgas.com": {
+      "n": 88,
+      "median": 0.0001481500751648998,
+      "mean": 8.58689398471387e-05
+    },
+    "others": {
+      "n": 44,
+      "median": 0.00014814783027144985,
+      "mean": -0.0007838742265391207
+    }
+  },
+  "keep_eth_by_dominant_excl_subsidy_builders": {
+    "atomic_arb": {
+      "n": 129,
+      "median": 0.011909507498106597,
+      "mean": 0.1261166687623037
+    },
+    "liquidation": {
+      "n": 10,
+      "median": 0.03884868549836105,
+      "mean": 0.24272552737978192
+    },
+    "mostly_non_mev": {
+      "n": 8068,
+      "median": 0.00430646748744395,
+      "mean": 0.012250116384187876
+    },
+    "nonatomic": {
+      "n": 45,
+      "median": 0.0049941834251873984,
+      "mean": 0.009095960547876508
+    },
+    "sandwich": {
+      "n": 52,
+      "median": 0.007622149834419348,
+      "mean": 0.017655150805644344
+    }
+  },
+  "block_value_eth_by_dominant_excl_subsidy_builders": {
+    "atomic_arb": {
+      "n": 129,
+      "median": 0.0428417931853676,
+      "mean": 0.18756724270295594
+    },
+    "liquidation": {
+      "n": 10,
+      "median": 0.4851364530591625,
+      "mean": 6.082522853147018
+    },
+    "mostly_non_mev": {
+      "n": 8068,
+      "median": 0.01187169819372625,
+      "mean": 0.02957893272265373
+    },
+    "nonatomic": {
+      "n": 45,
+      "median": 0.0307838615809977,
+      "mean": 0.045984097404184326
+    },
+    "sandwich": {
+      "n": 52,
+      "median": 0.034408071598050455,
+      "mean": 0.10163272134025628
+    }
+  },
+  "keep_eth_by_builder_and_dominant": {
+    "Builder+ www.btcs.com/builder": {
+      "atomic_arb": {
+        "n": 17,
+        "median": -0.0002421053031204986,
+        "mean": -0.00027784658632293004
+      },
+      "mostly_non_mev": {
+        "n": 216,
+        "median": -0.0007699812970185498,
+        "mean": -0.006826045176119794
+      },
+      "nonatomic": {
+        "n": 4,
+        "median": -0.003576976167724953,
+        "mean": -0.0019006234883984286
+      },
+      "sandwich": {
+        "n": 29,
+        "median": -0.0025036045885447056,
+        "mean": -0.005476086820238775
+      }
+    },
+    "BuilderNet": {
+      "atomic_arb": {
+        "n": 31,
+        "median": 0.0163150160974247,
+        "mean": 0.034383982375478156
+      },
+      "liquidation": {
+        "n": 4,
+        "median": 0.0934443183145673,
+        "mean": 0.13196128068052576
+      },
+      "mostly_non_mev": {
+        "n": 1175,
+        "median": 0.0059697944785053,
+        "mean": 0.014686326667013489
+      },
+      "nonatomic": {
+        "n": 12,
+        "median": 0.0045717612780411514,
+        "mean": 0.0071223034875413415
+      },
+      "sandwich": {
+        "n": 17,
+        "median": 0.008529034571391002,
+        "mean": 0.01162088544186257
+      }
+    },
+    "Eureka (eurekabuilder.xyz)": {
+      "atomic_arb": {
+        "n": 6,
+        "median": 0.5127793024867411,
+        "mean": 1.5961692237523142
+      },
+      "liquidation": {
+        "n": 1,
+        "median": 0.010181296129974093,
+        "mean": 0.010181296129974093
+      },
+      "mostly_non_mev": {
+        "n": 460,
+        "median": 0.0028629252635835496,
+        "mean": 0.004272917384283458
+      },
+      "nonatomic": {
+        "n": 1,
+        "median": 0.004449053770673301,
+        "mean": 0.004449053770673301
+      },
+      "sandwich": {
+        "n": 2,
+        "median": 0.005292625143237398,
+        "mean": 0.005292625143237398
+      }
+    },
+    "Quasar (quasar.win)": {
+      "atomic_arb": {
+        "n": 21,
+        "median": 0.005186347054189203,
+        "mean": 0.010529292896333661
+      },
+      "liquidation": {
+        "n": 1,
+        "median": 0.003460461896276499,
+        "mean": 0.003460461896276499
+      },
+      "mostly_non_mev": {
+        "n": 1670,
+        "median": 0.0018914277526083001,
+        "mean": 0.0028905740938322613
+      },
+      "nonatomic": {
+        "n": 1,
+        "median": 0.00019405379488619985,
+        "mean": 0.00019405379488619985
+      },
+      "sandwich": {
+        "n": 1,
+        "median": 0.0016752153851414021,
+        "mean": 0.0016752153851414021
+      }
+    },
+    "Titan (titanbuilder.xyz)": {
+      "atomic_arb": {
+        "n": 66,
+        "median": 0.01392580244742315,
+        "mean": 0.07871356602636531
+      },
+      "liquidation": {
+        "n": 4,
+        "median": 0.14837323542885197,
+        "mean": 0.4714420982623663
+      },
+      "mostly_non_mev": {
+        "n": 4385,
+        "median": 0.0059728298359679,
+        "mean": 0.01703983868351699
+      },
+      "nonatomic": {
+        "n": 24,
+        "median": 0.00794381747962285,
+        "mean": 0.011374953467445345
+      },
+      "sandwich": {
+        "n": 31,
+        "median": 0.0082632693135094,
+        "mean": 0.022837204430584523
+      }
+    },
+    "bobTheBuilder.xyz": {
+      "atomic_arb": {
+        "n": 3,
+        "median": 0.0,
+        "mean": 0.0086631848670685
+      },
+      "mostly_non_mev": {
+        "n": 31,
+        "median": 0.00010991663999999988,
+        "mean": 0.0024551685108806644
+      },
+      "nonatomic": {
+        "n": 1,
+        "median": 0.0,
+        "mean": 0.0
+      },
+      "sandwich": {
+        "n": 24,
+        "median": 0.0059496703333352385,
+        "mean": 0.016351691908257752
+      }
+    },
+    "bombora.build": {
+      "atomic_arb": {
+        "n": 4,
+        "median": 0.00579301426223275,
+        "mean": 0.05247850324910628
+      },
+      "mostly_non_mev": {
+        "n": 252,
+        "median": 5.555438856384991e-05,
+        "mean": 0.00038970611454608407
+      },
+      "nonatomic": {
+        "n": 3,
+        "median": 0.00017789896115669862,
+        "mean": 0.013418127531992232
+      }
+    },
+    "ethgas-fast-rpc docs.ethgas.com": {
+      "mostly_non_mev": {
+        "n": 88,
+        "median": 0.0001481500751648998,
+        "mean": 8.58689398471387e-05
+      }
+    }
+  },
+  "block_value_eth_by_builder_and_dominant": {
+    "Builder+ www.btcs.com/builder": {
+      "atomic_arb": {
+        "n": 17,
+        "median": 0.0171302165089992,
+        "mean": 0.1500840110528007
+      },
+      "mostly_non_mev": {
+        "n": 216,
+        "median": 0.010442620944667,
+        "mean": 0.07989498716908454
+      },
+      "nonatomic": {
+        "n": 4,
+        "median": 0.05814745077469215,
+        "mean": 0.07459273268030485
+      },
+      "sandwich": {
+        "n": 29,
+        "median": 0.0613728830806009,
+        "mean": 0.09154260162830537
+      }
+    },
+    "BuilderNet": {
+      "atomic_arb": {
+        "n": 31,
+        "median": 0.0490097441960193,
+        "mean": 0.10303380029922404
+      },
+      "liquidation": {
+        "n": 4,
+        "median": 0.41118158703113783,
+        "mean": 11.291634002441127
+      },
+      "mostly_non_mev": {
+        "n": 1175,
+        "median": 0.015192114707958,
+        "mean": 0.039217653125847074
+      },
+      "nonatomic": {
+        "n": 12,
+        "median": 0.0325039310696909,
+        "mean": 0.03563771362844959
+      },
+      "sandwich": {
+        "n": 17,
+        "median": 0.0412241093433598,
+        "mean": 0.058847764217406284
+      }
+    },
+    "Eureka (eurekabuilder.xyz)": {
+      "atomic_arb": {
+        "n": 6,
+        "median": 0.726554097280381,
+        "mean": 1.7103561764322068
+      },
+      "liquidation": {
+        "n": 1,
+        "median": 4.759859383427506,
+        "mean": 4.759859383427506
+      },
+      "mostly_non_mev": {
+        "n": 460,
+        "median": 0.008970489184327399,
+        "mean": 0.011883069263529203
+      },
+      "nonatomic": {
+        "n": 1,
+        "median": 0.0304136120428102,
+        "mean": 0.0304136120428102
+      },
+      "sandwich": {
+        "n": 2,
+        "median": 0.02338585109959055,
+        "mean": 0.02338585109959055
+      }
+    },
+    "Quasar (quasar.win)": {
+      "atomic_arb": {
+        "n": 21,
+        "median": 0.0386677253799324,
+        "mean": 0.06792737176823946
+      },
+      "liquidation": {
+        "n": 1,
+        "median": 0.0257309708487754,
+        "mean": 0.0257309708487754
+      },
+      "mostly_non_mev": {
+        "n": 1670,
+        "median": 0.0081977128852888,
+        "mean": 0.00998752497471457
+      },
+      "nonatomic": {
+        "n": 1,
+        "median": 0.0084846667747088,
+        "mean": 0.0084846667747088
+      },
+      "sandwich": {
+        "n": 1,
+        "median": 0.0285610801286429,
+        "mean": 0.0285610801286429
+      }
+    },
+    "Titan (titanbuilder.xyz)": {
+      "atomic_arb": {
+        "n": 66,
+        "median": 0.0427605043667266,
+        "mean": 0.13242747664236748
+      },
+      "liquidation": {
+        "n": 4,
+        "median": 1.133280932868652,
+        "mean": 2.7182755418573468
+      },
+      "mostly_non_mev": {
+        "n": 4385,
+        "median": 0.0144120409929368,
+        "mean": 0.03828502026906037
+      },
+      "nonatomic": {
+        "n": 24,
+        "median": 0.03449219227511885,
+        "mean": 0.06040933168855811
+      },
+      "sandwich": {
+        "n": 31,
+        "median": 0.0350544409097389,
+        "mean": 0.13518485232203026
+      }
+    },
+    "bobTheBuilder.xyz": {
+      "atomic_arb": {
+        "n": 3,
+        "median": 0.0377936738335096,
+        "mean": 0.17794875855223471
+      },
+      "mostly_non_mev": {
+        "n": 31,
+        "median": 0.0073539197760142,
+        "mean": 0.015598192118884923
+      },
+      "nonatomic": {
+        "n": 1,
+        "median": 0.0190836255282329,
+        "mean": 0.0190836255282329
+      },
+      "sandwich": {
+        "n": 24,
+        "median": 0.04358964550644025,
+        "mean": 0.08021300520142673
+      }
+    },
+    "bombora.build": {
+      "atomic_arb": {
+        "n": 4,
+        "median": 0.01626603498892535,
+        "mean": 0.10825027001035165
+      },
+      "mostly_non_mev": {
+        "n": 252,
+        "median": 0.0054137683507174995,
+        "mean": 0.007062039733703954
+      },
+      "nonatomic": {
+        "n": 3,
+        "median": 0.0178564272578686,
+        "mean": 0.02422720457017777
+      }
+    },
+    "ethgas-fast-rpc docs.ethgas.com": {
+      "mostly_non_mev": {
+        "n": 88,
+        "median": 0.00336082487323525,
+        "mean": 0.004374518758213531
+      }
+    }
+  },
+  "agg_share_by_dominant": {
+    "atomic_arb": 0.40287934966453925,
+    "liquidation": 0.9600945967257322,
+    "mostly_non_mev": 0.6199616937216692,
+    "nonatomic": 0.8316884498497005,
+    "sandwich": 0.8832507628566422
+  },
+  "share_vs_rival_over_value": {
+    "n": 6976,
+    "spearman": 0.8313418916102026,
+    "within_0.02": 0.6530963302752294,
+    "within_0.05": 0.7822534403669725,
+    "note": "得標價約等於對手最高出價，所以兩者幾乎是同一個數字；拿其中一個解釋另一個不是獨立的證據"
+  },
+  "non_mev_blocks_share_by_mev_fraction_quintile": [
+    {
+      "quintile": 1,
+      "f_mev_max": 0.004615925792158179,
+      "n": 1663,
+      "median": 0.6426023127732257,
+      "mean": 0.6583514686109272
+    },
+    {
+      "quintile": 2,
+      "f_mev_max": 0.014293434675539585,
+      "n": 1663,
+      "median": 0.6263755813857379,
+      "mean": 0.6391777642244536
+    },
+    {
+      "quintile": 3,
+      "f_mev_max": 0.03277231567101894,
+      "n": 1663,
+      "median": 0.6216167600771795,
+      "mean": 0.6302385455172342
+    },
+    {
+      "quintile": 4,
+      "f_mev_max": 0.08212521542339908,
+      "n": 1663,
+      "median": 0.6337031913753616,
+      "mean": 0.6418413649965843
+    },
+    {
+      "quintile": 5,
+      "f_mev_max": 0.499897213036113,
+      "n": 1663,
+      "median": 0.6618369634736407,
+      "mean": 0.6693912859243656
+    }
+  ],
+  "regression_share_on_mev_mix": {
+    "n": 8623,
+    "coef": {
+      "f_sandwich": {
+        "b": 0.42773894943128554,
+        "se": 0.026817127811631668
+      },
+      "f_nonatomic": {
+        "b": 0.35655096419659776,
+        "se": 0.03892669335796651
+      },
+      "f_atomic_arb": {
+        "b": 0.2072090381511161,
+        "se": 0.027353295786116585
+      },
+      "f_liquidation": {
+        "b": 0.47618139762741973,
+        "se": 0.1713461489675178
+      },
+      "f_intent": {
+        "b": 0.31961470753338994,
+        "se": 0.26056220759977045
+      },
+      "log_block_value": {
+        "b": -0.09400689990315167,
+        "se": 0.0034060359048860424
+      }
+    }
+  },
+  "regression_share_on_mev_mix_builder_fe": {
+    "n": 8623,
+    "coef": {
+      "f_sandwich": {
+        "b": 0.2250066906036042,
+        "se": 0.023104638091692272
+      },
+      "f_nonatomic": {
+        "b": 0.2720870116728777,
+        "se": 0.03727363603340306
+      },
+      "f_atomic_arb": {
+        "b": 0.09038744396514309,
+        "se": 0.024573303586058224
+      },
+      "f_liquidation": {
+        "b": 0.3244342406352243,
+        "se": 0.14727264940458396
+      },
+      "f_intent": {
+        "b": 0.257412667803564,
+        "se": 0.23021922259617245
+      },
+      "log_block_value": {
+        "b": -0.05443297368544507,
+        "se": 0.0030422998436178865
+      }
+    }
+  }
+}
