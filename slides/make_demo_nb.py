@@ -25,8 +25,10 @@ C.append(md("""# 鏈上資料 DEMO
 | G | 結果三：差別在誰得標，不在有幾家（含迴歸） | 11 月資料 | 幾秒 |
 | H | 外部選項：自己建塊能賺多少 | 11 月資料 | 幾秒 |
 | I | 公平偏好：分潤很低的區塊照樣被採用 | 11 月資料 | 幾秒 |
+| J | 第四部分：Builder 收入來自哪幾種 MEV；只看 Titan，各類區塊的分潤與 Builder 留多少 | 11 月資料（一萬個區塊逐筆分類） | 約 10 秒 |
+| K | 第四部分：現場把一個剛成交區塊的每筆交易分類（三明治、原子套利…） | **現場抓** | 約 10 秒 |
 
-現場段落（A、B）沒有網路時會自動改用 11 月抓好的資料，圖的標題會註明。"""))
+現場段落（A、B、K）沒有網路時會自動改用 11 月抓好的資料，圖的標題會註明。"""))
 
 C.append(md("## 0. 準備（每次打開先跑這一格）"))
 C.append(code(r'''import json, gzip, pathlib, collections, functools, time, warnings
@@ -109,6 +111,39 @@ def eth_axis(ax, axis="y"):
     a.set_major_formatter(FuncFormatter(lambda v, _: f"{v:g}"))
     a.set_minor_formatter(FuncFormatter(lambda v, _: ""))
 
+import sys
+sys.path.insert(0, str(ROOT / "analysis"))
+import mev_classify as MC, mev_txlib as MT   # 第四部分的分類規則（analysis/mev_classify.py）
+CATS = ["sandwich", "nonatomic", "atomic_arb", "liquidation", "intent", "other"]
+MEV = CATS[:-1]
+CAT_ZH = {"sandwich": "三明治", "nonatomic": "疑似 CEX-DEX", "atomic_arb": "原子套利", "liquidation": "清算",
+          "intent": "意圖結算", "other": "一般交易"}
+DOM_ZH = {"mostly_non_mev": "一般手續費為主", **{c: CAT_ZH[c] + "為主" for c in MEV}}
+
+@functools.cache
+def mev_blocks():
+    """一萬個區塊逐筆分類（和 51_mev_types.py 相同）。回傳：區塊、公開合約清單、CEX-DEX 合約清單"""
+    blocks = jl(RAW / "block_txs_10k.jsonl")
+    public = MC.public_contracts(blocks)
+    for b in blocks:
+        MC.classify_block(b, public)
+    keep = MC.finalize_nonatomic(blocks)
+    return blocks, public, keep
+
+def revenue_by_cat(b):
+    """一個區塊付給 Builder 的錢（優先費 + 直接轉給 Builder 的 ETH），依交易種類加總"""
+    r = dict.fromkeys(CATS, 0.0)
+    r["other"] += int(b["rest_prio"]) / ETH
+    for t in b["txs"]:
+        r[t["cat"]] += (int(t["prio"]) + int(t["cb"])) / ETH
+    return r
+
+def dominant(r):
+    mev = sum(r[c] for c in MEV); rev = mev + r["other"]
+    if mev <= 0 or rev <= 0 or mev / rev < 0.5:
+        return "mostly_non_mev"
+    return max(MEV, key=lambda c: r[c])
+
 print("專案資料夾：", ROOT.name)
 print("認得的 Builder 金鑰：", len(entity_of_key), "把，歸成", len(label_of_entity), "家")'''))
 
@@ -178,8 +213,13 @@ def rpc(method, params):
 source = "現場抓取"
 try:
     # 1. 最新一個由 flashbots relay 交付的區塊，以及這個 slot 的全部出價
-    w = requests.get(FB + DELIVERED, params={"limit": 1}, timeout=15).json()[0]
-    bids = requests.get(FB + "/relay/v1/data/bidtraces/builder_blocks_received", params={"slot": w["slot"]}, timeout=30).json()
+    #    最新的區塊出價紀錄可能還沒整理好 → 從最近 10 個往前找，挑第一個找得到得標那筆出價的
+    for w in requests.get(FB + DELIVERED, params={"limit": 10}, timeout=15).json():
+        bids = requests.get(FB + "/relay/v1/data/bidtraces/builder_blocks_received", params={"slot": w["slot"]}, timeout=30).json()
+        if any(b["block_hash"] == w["block_hash"] for b in bids):
+            break
+    else:
+        raise RuntimeError("最近 10 個區塊都抓不到完整的出價清單")
     bids = pd.DataFrame([{"key": b["builder_pubkey"].lower(), "eth": int(b["value"]) / ETH,
                           "ts": int(b["timestamp_ms"]), "hash": b["block_hash"]} for b in bids])
     slot, win_key, win_eth, block_no = int(w["slot"]), w["builder_pubkey"].lower(), int(w["value"]) / ETH, int(w["block_number"])
@@ -419,6 +459,119 @@ ax.hist(s.clip(0, 1.3) * 100, bins=65, color=GREEN)
 ax.axvspan(0, 20, color=RED, alpha=0.12, label="實驗中常被拒絕的範圍（< 20%）")
 ax.set_xlabel("Proposer 分潤（%）"); ax.set_ylabel("區塊數"); ax.legend()
 ax.set_title("分潤很低的區塊也被採用：鏈上看不到公平偏好")
+plt.tight_layout(); plt.show()'''))
+
+
+# ---------------- J
+C.append(md("""## J. 第四部分：MEV 依種類拆開
+
+一萬個區塊、約 291 萬筆交易逐筆分類（規則在 `analysis/mev_classify.py`），看兩件事：
+1. Builder 的收入來自哪幾種 MEV
+2. **只看 Titan 得標的區塊**（比較同一家 Builder，避免「誰得標」混進來），各類區塊的 Proposer 分潤、Builder 每個區塊留下多少"""))
+C.append(code(r'''blocks, public, keep = mev_blocks()
+bd = pd.DataFrame([{"slot": b["slot"], **revenue_by_cat(b)} for b in blocks])
+n_tx = sum(b["n_tx"] for b in blocks)
+tot = bd[CATS].sum()
+print(f"{len(blocks):,} 個區塊、{n_tx:,} 筆交易；公開合約 {len(public)} 個、CEX-DEX 合約 {len(keep)} 個")
+print("Builder 收入來源：" + "、".join(f"{CAT_ZH[c]} {tot[c] / tot.sum():.1%}" for c in CATS))
+
+# 區塊層：樣本和 51_mev_types.py 相同
+m = bd.merge(slots("10k"), on="slot", how="left")
+v = m[m["share_ok"]].copy()
+v["dominant"] = v[CATS].apply(dominant, axis=1)
+v["keep_eth"] = v["block_value_eth"] - v["winning_bid_eth"]
+v["builder"] = v["winner_label"].fillna("").map(clean)
+print(f"能算分潤的 {len(v):,} 個區塊中，MEV 為主的有 {(v['dominant'] != 'mostly_non_mev').sum()} 個（{(v['dominant'] != 'mostly_non_mev').mean():.1%}）")
+
+order = ["mostly_non_mev", "atomic_arb", "sandwich", "nonatomic"]
+ti = v[v["builder"].str.contains("Titan")]
+g = ti.groupby("dominant").agg(區塊數=("share", "size"), 分潤中位數=("share", "median"),
+                               區塊價值中位數=("block_value_eth", "median"), Builder留下中位數=("keep_eth", "median")).reindex(order)
+g.index = [DOM_ZH[d] for d in g.index]
+print("\n【只看 Titan 得標的區塊】")
+print(g.round(4).to_string())
+kb = v.groupby("builder")["keep_eth"].agg(["median", "size"]).sort_values("size", ascending=False).head(5)
+print("\n各家 Builder 每個區塊留下（中位數）：" + "、".join(f"{n} {r['median']:.4f} ETH" for n, r in kb.iterrows()))
+
+fig, axes = plt.subplots(1, 3, figsize=(18, 4.8))
+c2 = tot.sort_values()
+axes[0].barh([CAT_ZH[c] for c in c2.index], c2.values / tot.sum() * 100, color=[GREY if c == "other" else NAVY for c in c2.index])
+for y, x in enumerate(c2.values / tot.sum() * 100):
+    axes[0].text(x + 0.5, y, f"{x:.1f}%", va="center")
+axes[0].set_xlabel("占 Builder 收入（%）"); axes[0].set_title("Builder 收入來自哪裡（一萬個區塊）")
+axes[1].bar(g.index, g["分潤中位數"] * 100, color=[GREY, NAVY, NAVY, NAVY])
+for x, (y, n) in enumerate(zip(g["分潤中位數"] * 100, g["區塊數"])):
+    axes[1].text(x, y + 1, f"{y:.1f}%\n({n:.0f} 個)", ha="center")
+axes[1].set_ylim(0, 100); axes[1].set_ylabel("Proposer 分潤中位數（%）"); axes[1].set_title("只看 Titan：MEV 為主的區塊 Proposer 分得多")
+axes[1].tick_params(axis="x", labelsize=11)
+x = np.arange(len(g)); w = 0.38
+axes[2].bar(x - w / 2, g["區塊價值中位數"], w, color=GREEN, label="區塊價值")
+axes[2].bar(x + w / 2, g["Builder留下中位數"], w, color=RED, label="Builder 留下")
+axes[2].set_xticks(x); axes[2].set_xticklabels(g.index, fontsize=11)
+axes[2].set_ylabel("ETH（中位數）"); axes[2].set_title("只看 Titan：餅變大很多，Builder 只多留一點"); axes[2].legend()
+plt.tight_layout(); plt.show()
+print("注意：MEV 為主的區塊只占 3.6%，Titan 的三明治、CEX-DEX 為主各只有幾十個；原子套利是例外，Builder 留下的是一般區塊的兩倍多。")'''))
+
+# ---------------- K
+C.append(md("""## K. 現場：把一個剛成交區塊的每筆交易分類
+
+向以太坊節點抓區塊的全部交易、收據（事件紀錄）、內部呼叫，用和第四部分相同的規則分類。
+如果先跑過 B 段，就分析 B 段那個區塊；否則抓最新一個區塊。
+「哪些是公開合約（路由器、聚合器）」「哪些是 CEX-DEX 機器人」要靠很多區塊一起看，這裡借用一萬個區塊算好的清單。"""))
+C.append(code(r'''_, public, keep = mev_blocks()
+TRACE_RPC = "https://eth.drpc.org"   # trace_block（內部呼叫）只有 drpc 免費提供
+
+def rpc_one(method, params):
+    r = requests.post(TRACE_RPC, json={"jsonrpc": "2.0", "id": 1, "method": method, "params": params}, timeout=60).json()
+    if "result" not in r:
+        raise RuntimeError(str(r.get("error"))[:200])
+    return r["result"]
+
+source = "現場抓取"
+try:
+    bn = block_no if isinstance(globals().get("block_no"), int) else int(
+        requests.get("https://boost-relay.flashbots.net/relay/v1/data/bidtraces/proposer_payload_delivered",
+                     params={"limit": 1}, timeout=15).json()[0]["block_number"])
+    h = hex(bn)
+    blk_k = MT.extract_block(rpc_one("eth_getBlockByNumber", [h, True]), rpc_one("eth_getBlockReceipts", [h]), rpc_one("trace_block", [h]))
+    MC.classify_block(blk_k, public)
+    for t in blk_k["txs"]:
+        if t["cat"] == "nonatomic" and t["to"] not in keep:
+            t["cat"] = "other"
+except Exception as e:
+    print("現場抓取失敗（", type(e).__name__, str(e)[:100], "），改用 11 月一個有三明治的區塊")
+    source = "離線資料：11 月抓的"
+    blk_k = next(b for b in mev_blocks()[0] if sum(t["cat"] == "sandwich" for t in b["txs"]) >= 2 and any(t["cat"] == "atomic_arb" for t in b["txs"]))
+    bn = blk_k["block_number"]
+
+rev = revenue_by_cat(blk_k)
+cnt = collections.Counter(t["cat"] for t in blk_k["txs"])
+cnt["other"] += blk_k["rest_n"]
+tab = pd.DataFrame({"交易數": [cnt.get(c, 0) for c in CATS], "付給 Builder（ETH）": [rev[c] for c in CATS]},
+                   index=[CAT_ZH[c] for c in CATS])
+tab["占比"] = (tab["付給 Builder（ETH）"] / tab["付給 Builder（ETH）"].sum()).map("{:.1%}".format)
+n_vic = sum(t["victim"] for t in blk_k["txs"])
+print(f"資料來源：{source}；區塊 {bn}，Builder：{name(blk_k['miner'])}，共 {blk_k['n_tx']} 筆交易")
+print(f"這個區塊屬於：{DOM_ZH[dominant(rev)]}；被三明治夾的使用者交易 {n_vic} 筆")
+print("（付給 Builder = 優先費 + 直接轉給 Builder 的 ETH；Builder 自己發的付款交易不算）\n")
+print(tab.to_string(formatters={"付給 Builder（ETH）": "{:.6f}".format}))
+
+mev_tx = [t for t in blk_k["txs"] if t["cat"] in MEV]
+if mev_tx:
+    lst = pd.DataFrame([{"種類": CAT_ZH[t["cat"]], "第幾筆": t["i"], "發送者": t["from"][:10] + "…",
+                         "付給 Builder（ETH）": (int(t["prio"]) + int(t["cb"])) / ETH,
+                         "Etherscan": f"https://etherscan.io/tx/{t['h']}"} for t in mev_tx])
+    print("\n每一筆 MEV 交易（可以點 Etherscan 連結給大家看）：")
+    display(lst.sort_values("第幾筆").style.hide(axis="index").format(
+        {"付給 Builder（ETH）": "{:.6f}", "Etherscan": lambda u: f'<a href="{u}" target="_blank">打開</a>'}))
+
+fig, ax = plt.subplots(figsize=(10, 4))
+r2 = pd.Series(rev).reindex(CATS)
+ax.barh([CAT_ZH[c] for c in CATS][::-1], r2.values[::-1], color=[GREY if c == "other" else NAVY for c in CATS][::-1])
+for y, (c, x) in enumerate(zip(CATS[::-1], r2.values[::-1])):
+    ax.text(x, y, f" {x:.5f} ETH（{cnt.get(c, 0)} 筆）", va="center")
+ax.set_xlim(0, r2.max() * 1.45)
+ax.set_xlabel("付給 Builder 的錢（ETH）"); ax.set_title(f"區塊 {bn} 的 Builder 收入來源（{source}）")
 plt.tight_layout(); plt.show()'''))
 
 nb["cells"] = C
