@@ -783,7 +783,6 @@ $L$ 無法直接觀察。我們用「沒有任何 relay 交付紀錄的區塊」
 | `analysis/40_mevshare.py` | 第五部分 5.3：MEV-Share 退款 → `results/ext_mevshare.json` |
 | `analysis/50_fetch_block_txs.py`、`51_mev_types.py`（共用 `mev_txlib.py`、`mev_classify.py`） | 第四部分：抓 10,000 個區塊的逐筆交易、依 MEV 種類分類與分析 → `results/ext_mev_types.json` |
 | `analysis/52_part4_checks.py`、`53_part4_titan_fig.py` | 第四部分穩健性檢查（誰得標、同一家 Builder 內比較、Builder 留下的金額）→ `results/ext_mev_checks.json`；只看 Titan 的圖 → `figures/ext_mev_titan_by_type.png` |
-| `slides/build_slides.js` | 產生簡報 `report/MEV_最後通牒賽局_簡報.pptx` |
 
 報告中的實證數字都出自 `results/empirical.json`（第五部分出自 `results/ext_*.json`），理論核對數字出自 `results/model_check.json`。
 
