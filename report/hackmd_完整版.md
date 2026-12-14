@@ -483,6 +483,10 @@ $L$ 無法直接觀察。我們用「沒有任何 relay 交付紀錄的區塊」
 - **例外是原子套利**：Titan 在原子套利為主的區塊留下 0.0139 ETH，是一般區塊的兩倍多。
 - 三明治 31 個、疑似 CEX-DEX 24 個，樣本很小。
 
+![只看 Titan 得標的區塊：Proposer 分潤與 Builder 留下的金額](https://raw.githubusercontent.com/toolmenj/MEV-Sharing-Analysis-from-the-Perspective-of-the-Ultimatum-Game/main/report/figures/ext_mev_titan_by_type.png)
+
+左圖是 Proposer 分潤的分布（箱形圖，標示中位數），右圖是每個區塊的區塊價值與 Builder 留下金額的中位數（`analysis/53_part4_titan_fig.py`）。
+
 ![各類 MEV 為主的區塊的 Proposer 分潤](https://raw.githubusercontent.com/toolmenj/MEV-Sharing-Analysis-from-the-Perspective-of-the-Ultimatum-Game/main/report/figures/ext_mev_share_by_type.png)
 
 迴歸（分潤比例對各類 MEV 占區塊收入的比例，基準是一般手續費；6,976 個區塊，與第三部分相同的樣本與穩健標準誤，`results/ext_mev_types.json:371-421`。另外加入 Builder 固定效果、8,623 個區塊的版本，三明治、疑似 CEX-DEX、原子套利占比的係數仍為正（+0.23、+0.27、+0.09），`results/ext_mev_checks.json:939-960`）：
@@ -795,6 +799,7 @@ $L$ 無法直接觀察。我們用「沒有任何 relay 交付紀錄的區塊」
 | `analysis/30_bundle_refunds.py` | 第五部分 5.2：gas 費退款 → `results/ext_bundle_refunds.json` |
 | `analysis/40_mevshare.py` | 第五部分 5.3：MEV-Share 退款 → `results/ext_mevshare.json` |
 | `analysis/50_fetch_block_txs.py`、`51_mev_types.py`（共用 `mev_txlib.py`、`mev_classify.py`） | 第四部分：抓 10,000 個區塊的逐筆交易、依 MEV 種類分類與分析 → `results/ext_mev_types.json` |
+| `analysis/52_part4_checks.py`、`53_part4_titan_fig.py` | 第四部分穩健性檢查（誰得標、同一家 Builder 內比較、Builder 留下的金額）→ `results/ext_mev_checks.json`；只看 Titan 的圖 → `figures/ext_mev_titan_by_type.png` |
 | `slides/build_slides.js` | 產生簡報 `report/MEV_最後通牒賽局_簡報.pptx` |
 
 報告中的實證數字都出自 `results/empirical.json`（第五部分出自 `results/ext_*.json`），理論核對數字出自 `results/model_check.json`。
